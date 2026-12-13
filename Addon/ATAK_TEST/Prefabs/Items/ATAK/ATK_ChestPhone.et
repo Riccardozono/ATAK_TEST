@@ -1,0 +1,75 @@
+GameEntity : "{B6CC74F306F54A8D}Prefabs/Items/Equipment/Patches/Patch_Base.et" {
+ ID "86742CC8138EDDFE"
+ components {
+  InventoryItemComponent "{5DB09136B1C985CE}" {
+   Attributes SCR_ItemAttributeCollection "{5DB09136B1C985C1}" {
+    ItemDisplayName SCR_ItemHintUIInfo "{5DB09136B1C985EB}" {
+     Name "ATAK - Portatelefono da petto"
+     Description "Telefono da petto separato. Aggancialo allo slot patch frontale oppure usa Aggancia ATAK al giubbotto dall'inventario. Ctrl sinistro + P apre e chiude il supporto."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{5DB09136B1C985D2}" {
+     Weight 0.32
+     SizeSetupStrategy Manual
+     ItemDimensions 9 15 3
+     ItemVolume 405
+    }
+    CustomAttributes {
+     RHS_CustomAttributes "{5DB8F5B98D9963BA}" {
+      m_sCompatibleSlotNames { "ChestVelcro" "TopChestVelctro" }
+     }
+     PreviewRenderAttributes "{5DB09136B1C985C3}" {
+      CameraDistanceToItem 0.38
+      CameraOffset 0 -0.03 0
+      ItemRenderRotation 0 0 0
+     }
+    }
+    CommonItemType "ATK_CHEST_PHONE"
+   }
+  }
+  MeshObject "{5DB09136B1C985B5}" {
+   Object "{A7A3000000000010}Assets/ATAK/ChestMount/ATK_ChestBase.xob"
+  }
+  BaseLoadoutClothComponent "{5DB09136B1C9859A}" {
+   WornModel "{A7A3000000000010}Assets/ATAK/ChestMount/ATK_ChestBase.xob"
+   ItemModel "{A7A3000000000010}Assets/ATAK/ChestMount/ATK_ChestBase.xob"
+   Animate 0
+  }
+  SlotManagerComponent "{A7A3000000000014}" {
+   Slots {
+    EntitySlotInfo PhoneHinge {
+     Offset 0 -0.041 0.012
+     Prefab "{A7A3000000000012}Prefabs/Items/ATAK/ATK_ChestPanel.et"
+    }
+   }
+  }
+  ATK_MountedPhoneComponent "{A7A2000000000103}" { }
+  ATK_PhoneDisplayComponent "{A7A3000000000005}" { }
+  ActionsManagerComponent "{5DB09136B1C99451}" {
+   additionalActions {
+    ATK_AttachPatchAction "{604D50CC8FDAB4A5}" {
+     ParentContextList { "default" }
+     UIInfo UIInfo "{604D50CCB35198E7}" { Name "#RHS-Action_Attach_To" }
+     "Inventory action" 1
+     m_ClothFromArea LoadoutArmoredVestSlotArea "{5D7F084A60E36DA2}" { }
+    }
+    ATK_AttachPatchAction "{604D50CF7B3E1906}" {
+     ParentContextList { "default" }
+     UIInfo UIInfo "{604D50CCB35198E7}" { Name "#RHS-Action_Attach_To" }
+     "Inventory action" 1
+     m_ClothFromArea LoadoutVestArea "{5D7F084A60E36DA2}" { }
+    }
+    ATK_AssignCarrierAction "{A7A5000000000006}" {
+     ParentContextList { "default" }
+     UIInfo UIInfo "{A7A5000000000007}" { Name "Aggancia ATAK al giubbotto" }
+     "Inventory action" 1
+    }
+    ATK_OpenMountedPhoneAction "{A7A2000000000104}" {
+     ParentContextList { "default" }
+     UIInfo UIInfo "{A7A2000000000105}" { Name "Apri ATAK" }
+     "Inventory action" 1
+    }
+   }
+  }
+ }
+}
+

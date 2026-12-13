@@ -1,0 +1,5 @@
+MatPBRBasic {
+ BCRMap "{4E866F78D216DE18}Assets/ATAK/ChestMount/ATK_Rubber_BCR.edds"
+ NMOMap "{3CE9466E0DE25C7C}Assets/ATAK/ChestMount/ATK_Rubber_NMO.edds"
+}
+

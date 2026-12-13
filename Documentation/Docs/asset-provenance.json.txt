@@ -1,0 +1,173 @@
+{
+  "source": "C:\\Users\\utente\\Documents\\My Games\\ArmaReforgerWorkbench\\addons\\IMPER_TECHNOLOGIES\\Assets\\Props\\Smartphone",
+  "note": "The original phone assets are local copies; no runtime dependency on IMPER_TECHNOLOGIES. RHS Core and Content Packs 01/02 are explicit runtime dependencies for the carrier and patch classes. Source phone license/provenance has not been independently verified; not published.",
+  "chest_mount": {
+    "authored": "2026-11-02",
+    "source_phone": "Assets/ATAK/Phone/MobilePhone_01.fbx",
+    "source_art": ".codex-atak/art/ATK_ChestMount.blend",
+    "authoring_script": ".codex-atak/build-chest-hinge.py",
+    "tool": "Blender 5.3 background; native Workbench FBX import",
+    "geometry": "Low-profile ribbed backplate, open corner-retention cradle, lower pinned hinge and original grip, fastener and optical handset details. The live display retains its 166 calibrated faces and UVs.",
+    "authored_textures": "Original 512px tileable BCR and NMO maps for molded nylon, dark steel and rubber. The live display uses a render target.",
+    "rhs_references": [
+      "{4A11957AAD447582}Prefabs/Characters/Vests/Vest_JPC/Vest_JPC_MC.et",
+      "{B6CC74F306F54A8D}Prefabs/Items/Equipment/Patches/Patch_Base.et"
+    ],
+    "slot": "ChestVelcro / TopChestVelctro",
+    "rhs_resource_policy": "Referenced through dependencies; no RHS model or prefab is copied into this addon.",
+    "sha256": {
+      "Assets/ATAK/ChestMount/ATK_Black_BCR.edds": "36174db40f7c50cf3957596f2670e81139e0a38dc2fb733f954a444eee5da6c7",
+      "Assets/ATAK/ChestMount/ATK_Black_BCR.edds.meta": "fcd528cafc669c307da194eea09d853c3dadf3f99cd94feac48cab0e5bf88129",
+      "Assets/ATAK/ChestMount/ATK_Black_BCR.png": "a5e5a7f1ca403ac2fa472772b85d1a801865b34ac1d0c6e68106a092f0f01f5a",
+      "Assets/ATAK/ChestMount/ATK_Black_NMO.edds": "a83d7d0f40d5296acba37477f7e2169ec6d0d2f928126dbce1e62f0409b5e432",
+      "Assets/ATAK/ChestMount/ATK_Black_NMO.edds.meta": "6886cd7069d1c042be82457f1d37f75da7a44b7c2612a2df9eddee4d16007551",
+      "Assets/ATAK/ChestMount/ATK_Black_NMO.png": "0a88c76be1346ae073da7d918373264ed397d847b0286bc79d5cbb5f83653df1",
+      "Assets/ATAK/ChestMount/ATK_ChestBase.fbx": "7bbf64993c9b5365ffdcd25961d818f65996e3a944aef452492e10089dc0ef3c",
+      "Assets/ATAK/ChestMount/ATK_ChestBase.txo": "9c14298af11bfa87fcd8d4f9d3e8d96ab2532602833f1f293e1e8ada8018a937",
+      "Assets/ATAK/ChestMount/ATK_ChestBase.xob": "5d2e5a7150db5f8ecfefa1f261c2a617175139a41eaf50829bbe50986b855149",
+      "Assets/ATAK/ChestMount/ATK_ChestBase.xob.meta": "03e558eb585b5711b53190a322ce9f0536bf38093355e775d5ff4ece0aa66f05",
+      "Assets/ATAK/ChestMount/ATK_ChestPanel.fbx": "26628dd5c1cfa5d8edc0e6d9418d43408cce3116819643f134a66d3537d31532",
+      "Assets/ATAK/ChestMount/ATK_ChestPanel.txo": "cc7413208579582084435779bc6c0fab4ec044772f83ef178b9e30cc4eb08d9b",
+      "Assets/ATAK/ChestMount/ATK_ChestPanel.xob": "df322aff76064537d83e1e0a3b6d35a174fdefdc095173e4b9a8a8f0eacc0a62",
+      "Assets/ATAK/ChestMount/ATK_ChestPanel.xob.meta": "7445c23e05eeaf2a3bd5b4bbef0b18f1958f79be6b0cfa055ec6c140153868b1",
+      "Assets/ATAK/ChestMount/ATK_Hardware.emat": "1dbd3d0874f241a558ab53016b0cf963a1c2674f9ff8358b25b22af29770c579",
+      "Assets/ATAK/ChestMount/ATK_Hardware.emat.meta": "3e8b65b02cd388badb6ebbaf5640fe1b66de21755992dd4cd89c0bfc23d3e781",
+      "Assets/ATAK/ChestMount/ATK_Holder.emat": "29d13fbd54416042f218507f327a6ec6a2d460632d13c2c1239ae8826972e18c",
+      "Assets/ATAK/ChestMount/ATK_Holder.emat.meta": "41cea8ba7bc5448eeb1209013bcd16fb11ba06cc3c9c6c3d58bd1b2da3193e6b",
+      "Assets/ATAK/ChestMount/ATK_Metal_BCR.edds": "02174e718df7016643061439a5f31eb3d5f4b8c190053b211d6fa21b59f50177",
+      "Assets/ATAK/ChestMount/ATK_Metal_BCR.edds.meta": "9cd97802a911813e8cf171f270c50c851e09527ca1a9ee95df889365729dee9d",
+      "Assets/ATAK/ChestMount/ATK_Metal_BCR.png": "1b8ea75fdf9a04416284508e5d230a7a77f763af9de695ab0669bc24be480b43",
+      "Assets/ATAK/ChestMount/ATK_Metal_NMO.edds": "e1935542a1b76cd270015e92c4e2bc40502aedb9b4ae2f0906815e874e740437",
+      "Assets/ATAK/ChestMount/ATK_Metal_NMO.edds.meta": "674865ce7bf307a40284cc82cb2371f1715dc5227026b8eb7722691f3e0b9b42",
+      "Assets/ATAK/ChestMount/ATK_Metal_NMO.png": "8d66dd22bf7128ec29f5d9238f914a84487a1e008bf732eb71d7117349bca974",
+      "Assets/ATAK/ChestMount/ATK_Rubber.emat": "0b682d35fe9d35ed14b1028adc8a5842b3858b2010a45932777c1ef4dfd36943",
+      "Assets/ATAK/ChestMount/ATK_Rubber.emat.meta": "01a251843a3dcb4f376cf6f1e0b5827e5cdb4d80603f94977766b60a00ce8c53",
+      "Assets/ATAK/ChestMount/ATK_Rubber_BCR.edds": "caa9bbc7be3d95a3245e13d70d5a56d54c92c1571d4a3fa662cd44e459f7f880",
+      "Assets/ATAK/ChestMount/ATK_Rubber_BCR.edds.meta": "4fa3549c3504250d6aaa3a5e65f0728e3b32d0e3048dee57ff93e664bcd4eb42",
+      "Assets/ATAK/ChestMount/ATK_Rubber_BCR.png": "562fdfb400c22fd4069522f4fb63e198d483ba279b04c9067bd761785c8c7fd1",
+      "Assets/ATAK/ChestMount/ATK_Rubber_NMO.edds": "1e81a15d748f31678e1145921e75f47d5a8f64ab9e175e31a56f4392e6c7dfea",
+      "Assets/ATAK/ChestMount/ATK_Rubber_NMO.edds.meta": "5b0851dbdbb66568256e7ffb81ee23abef8e8690893f516df5d2d764219cbc0f",
+      "Assets/ATAK/ChestMount/ATK_Rubber_NMO.png": "81fe58c99222918d94196ec0f332f5c7f946c0a8f319a427a58c1b5059059f0d",
+      "Assets/ATAK/ChestMount/ATK_Screen.emat": "a7285bf226012eeb4b837c48a4779d7b205c85a075e2b315ca363f2df7bc7342",
+      "Assets/ATAK/ChestMount/ATK_Screen.emat.meta": "5b404599eb58cfbc36c00b5fd0c4638eef5753e1fb7703f4ff0b2ab7784c0373"
+    },
+    "updated": "2026-12-13",
+    "active_source_art": ".codex-atak/art/ATK_ChestHinge.blend",
+    "models": [
+      "Assets/ATAK/ChestMount/ATK_ChestBase.xob",
+      "Assets/ATAK/ChestMount/ATK_ChestPanel.xob"
+    ],
+    "closed_bounds_mm": [
+      143.98,
+      85.8,
+      29.9
+    ],
+    "hinge_offset_mm": [
+      0,
+      -41,
+      12
+    ],
+    "visual_references": [
+      {
+        "title": "Juggernaut Case Armor Mount",
+        "url": "https://juggernautcase.com/products/armor-mount.html",
+        "use": "Worn mount, compact molded shell and lower hinge reference"
+      },
+      {
+        "title": "Kägwerks Operators Kit",
+        "url": "https://kagwerks.com/operators-kit/",
+        "use": "Low-profile stowage and backing plate reference"
+      }
+    ],
+    "surface_authoring_script": ".codex-atak/build-chest-surfaces.py",
+    "retention_revision": "Two folded bands through backplate slots, bound edges, raised bar tacks and latch flutes. Additional depth is on the vest side."
+  },
+  "handset_revision": {
+    "date": "2026-12-01",
+    "source_art": ".codex-atak/art/ATK_Handset.blend",
+    "authoring_script": ".codex-atak/build-handset.py",
+    "modified_copies": [
+      "Assets/ATAK/Phone/MobilePhone_01.fbx",
+      "Assets/ATAK/Phone/MobilePhone_01.txo",
+      "Assets/ATAK/Phone/MobilePhone_01.xob",
+      "Assets/ATAK/Phone/MobilePhone_01.xob.meta"
+    ],
+    "geometry": "Original rear grip, side control, grille, USB-C and lens details. Uses the locally copied source mesh, materials, glass UVs, collision mesh and grasp reference.",
+    "visual_reference": {
+      "title": "Samsung Galaxy XCover7 Pro",
+      "url": "https://www.samsung.com/uk/smartphones/others/galaxy-xcover7-pro-black-128gb-sm-g766bzkdeeb/",
+      "use": "Reference for rugged finishes and grip layout"
+    },
+    "sha256": {
+      "Assets/ATAK/Phone/Data/Phone_Alpha.emat": "06099c904d99cbd1e747cd4b95149d6a015aa4f38104b18ca4c7386d3c0682d6",
+      "Assets/ATAK/Phone/Data/Phone_Alpha.emat.meta": "bfa9601d13b8146d7a7416f0ea0c9985666fd7cb07289ea7d521823f49ddaa8e",
+      "Assets/ATAK/Phone/Data/Phone_Emission.emat": "3eb1732a64e75001e519f66352a939450289039bb7435d57f55ed0a86c5a6f55",
+      "Assets/ATAK/Phone/Data/Phone_Emission.emat.meta": "bd5776a34a48f4a308be207561bc0de5932b4b08fbf6e9cd4d88dee8382f579d",
+      "Assets/ATAK/Phone/Data/Phone_Main.emat": "44b41213bdbbc9f89ae40ea85e3c4e22ae65c289ccefd4c01612848c9f3dda99",
+      "Assets/ATAK/Phone/Data/Phone_Main.emat.meta": "ec18e62042c586ddc04ee48d4eb9664854038a44dbae22fd4bc96e569cfdfcf6",
+      "Assets/ATAK/Phone/MobilePhone_01.fbx": "a00a8cc1706badcfc40b4b21620880eae5266b63a35679d639636963951fe1ed",
+      "Assets/ATAK/Phone/MobilePhone_01.txo": "e3c6a7639d5777942931c498717a9fb4d5d000b3652374b0d736ecb712058bdb",
+      "Assets/ATAK/Phone/MobilePhone_01.xob": "920439b2d122fe5d6195367e8617f1d5e2efca5dcb2bfc4fbd921b515af2d2a9",
+      "Assets/ATAK/Phone/MobilePhone_01.xob.meta": "c76482cd94c6affceb136751603dfe74a02a756b076d164af36403efe764994e",
+      "Assets/ATAK/Phone/Textures/Phone_Alpha_BCR.edds": "745e6073fb9f6f7e5f19be7bd8550fd7482de9733009cb7b4f66ccdf64c6086c",
+      "Assets/ATAK/Phone/Textures/Phone_Alpha_BCR.edds.meta": "bee6f2cc91d974ce12ac312100dc7e59e82f545fcd9700b22fc99710309e69a8",
+      "Assets/ATAK/Phone/Textures/Phone_Alpha_BCR.png": "6d8995e8735f2a4c0e30bd244ffa9e98beebe8bd717dab34715eb4e70b706d26",
+      "Assets/ATAK/Phone/Textures/Phone_Alpha_NMO.edds": "e9f7a7d6cbb6ff080ba49038cea218f52e419939c82e1a437baa31191e8c7aa0",
+      "Assets/ATAK/Phone/Textures/Phone_Alpha_NMO.edds.meta": "9582f635ffe048636260f8e0b722a805e847387bc7960bf311e75e0df7be0dc7",
+      "Assets/ATAK/Phone/Textures/Phone_Alpha_NMO.png": "51ede0b9b69202cff3deea176e0ba342bf845cb7a057b363426516b698a767a8",
+      "Assets/ATAK/Phone/Textures/Phone_Alpha_Opacity.edds": "35839f0041abb827a7748559fcc9f03642caa4c097dbb4eed3eda1c9a24e3e90",
+      "Assets/ATAK/Phone/Textures/Phone_Alpha_Opacity.edds.meta": "3a558af79ee0762f1de00a26804aebce50212fb999fdd94566e25685145729d0",
+      "Assets/ATAK/Phone/Textures/Phone_Alpha_Opacity.png": "188c68856f6522ef89b246f5ae46675c425bd35e8ed21cdd3fc83385da0705bd",
+      "Assets/ATAK/Phone/Textures/Phone_Main_BCR.edds": "748347123c38b44c65a5e8d4a954d20c2928829ce3f1c2d086e7ef3b6fee5699",
+      "Assets/ATAK/Phone/Textures/Phone_Main_BCR.edds.meta": "0642c9ee0e545f212c4107abcd139a6eb861a554dbac5ddc37d43ee519325c02",
+      "Assets/ATAK/Phone/Textures/Phone_Main_BCR.png": "97213f3a791deffb4711b671cb51b46c3eef1c5266b355b0214d634d37d98cd4",
+      "Assets/ATAK/Phone/Textures/Phone_Main_NMO.edds": "a4b1c6a03f8d025f869cd542c74896e19e350a9e4684839de31002b5f66f303b",
+      "Assets/ATAK/Phone/Textures/Phone_Main_NMO.edds.meta": "b09cf4baf8c4a21173d55b747679352826fc1e06ce485a4f6c684f6cac7f78f8",
+      "Assets/ATAK/Phone/Textures/Phone_Main_NMO.png": "2cbb9081a4937f7ef9c3fbae22089d90e82b489a2f75a3d7359f64b14e95ab1b"
+    }
+  },
+  "original_import": {
+    "copied_assets": [
+      "MobilePhone_01.fbx",
+      "MobilePhone_01.xob",
+      "MobilePhone_01.txo",
+      "MobilePhone_01.xob.meta",
+      "Data\\Phone_Alpha.emat",
+      "Data\\Phone_Emission.emat",
+      "Data\\Phone_Main.emat",
+      "Data\\Phone_Alpha.emat.meta",
+      "Data\\Phone_Emission.emat.meta",
+      "Data\\Phone_Main.emat.meta",
+      "Textures\\Phone_Alpha_BCR.edds",
+      "Textures\\Phone_Alpha_NMO.edds",
+      "Textures\\Phone_Alpha_Opacity.edds",
+      "Textures\\Phone_Emission_BCR.edds",
+      "Textures\\Phone_Emission_NMO.edds",
+      "Textures\\Phone_Main_BCR.edds",
+      "Textures\\Phone_Main_NMO.edds",
+      "Textures\\Phone_Alpha_BCR.edds.meta",
+      "Textures\\Phone_Alpha_NMO.edds.meta",
+      "Textures\\Phone_Alpha_Opacity.edds.meta",
+      "Textures\\Phone_Emission_BCR.edds.meta",
+      "Textures\\Phone_Emission_NMO.edds.meta",
+      "Textures\\Phone_Main_BCR.edds.meta",
+      "Textures\\Phone_Main_NMO.edds.meta"
+    ],
+    "guid_remap": {
+      "DD3B52845D472681": "8C8FD4964F414DB5",
+      "60F8000400000073": "C578DB00499B47D5",
+      "60F8000400000072": "038DB8B659364B9F",
+      "60F8000400000071": "EDA2EA5044FC493F",
+      "9AB191E2AFF12543": "639BE015E41C42A8",
+      "C83F71BCD5AEC6B2": "5F70561AB11F4C70",
+      "C1A439B714CC73ED": "8DF4DDED31BC4020",
+      "EADF0152F2AA589E": "D854EFAA04634F68",
+      "73AC63EA63D32C35": "416EB7D80F214FF7",
+      "F4AC04CC3318CC0D": "2D115602CC044C06",
+      "5205FC18DA16C423": "C2162B485E5942EB"
+    }
+  },
+  "release_cleanup": "2026-12-13. Legacy one-piece mount and unused static Phone_Emission BCR and NMO are excluded. Both active screen materials use the live render target. Historical import list is not a shipping inventory."
+}
+
+

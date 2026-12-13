@@ -1,0 +1,21 @@
+# Enfusion and Workbench generated caches and packages
+**/resourceDatabase.rdb
+**/*.pak
+**/*.log
+**/*.txo
+
+# Blender and local work-in-progress
+**/*.blend1
+**/*.blend2
+.codex-atak-staging-copy
+.codex-atak/dedicated/
+Archivio/
+
+# Local server settings and credentials
+**/server.json
+**/server_*.json
+**/.env
+**/.env.*
+**/*credentials*
+**/*token*
+**/*secret*

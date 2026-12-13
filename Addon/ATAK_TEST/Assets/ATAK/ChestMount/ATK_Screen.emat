@@ -1,0 +1,11 @@
+MatPBRBasic {
+ BCRMap "$rendertarget"
+ EmissiveMap "$rendertarget"
+ Color 0.68 0.68 0.68 1
+ RoughnessScale 0.85
+ MetalnessScale 0
+ Emissive 0.22 0.22 0.22 1
+ EmissiveLV 0
+ Cull none
+}
+

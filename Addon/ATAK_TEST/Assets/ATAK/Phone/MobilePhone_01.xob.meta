@@ -1,0 +1,57 @@
+MetaFileClass {
+ Name "{8C8FD4964F414DB5}Assets/ATAK/Phone/MobilePhone_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6A9E92F35DDB9683}" {
+     SourceMaterial "Phone_Main"
+     AssignedMaterial "{EDA2EA5044FC493F}Assets/ATAK/Phone/Data/Phone_Main.emat"
+    }
+    MaterialAssignClass "{6A9E92F35DDB9693}" {
+     SourceMaterial "Phone_Emission"
+     AssignedMaterial "{038DB8B659364B9F}Assets/ATAK/Phone/Data/Phone_Emission.emat"
+    }
+    MaterialAssignClass "{6A9E92F35DDB9696}" {
+     SourceMaterial "Phone_Alpha"
+     AssignedMaterial "{C578DB00499B47D5}Assets/ATAK/Phone/Data/Phone_Alpha.emat"
+    }
+   }
+   MeshParams {
+    MeshParam MobilePhone {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_MobilePhone {
+     LayerPreset "ItemFireView"
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{6A9E92F35DD7443F}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.0"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6A9E92F35DD74DBF}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6A9E92F35DD74EF8}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6A9E92F35DD74FC4}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{6A9E92F35DD7B0AE}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6A9E92F35DD7B1FA}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+ }
+}

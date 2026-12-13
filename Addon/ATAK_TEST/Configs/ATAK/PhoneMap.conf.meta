@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{A7A1000000000002}Configs/ATAK/PhoneMap.conf"
+ Configurations {
+ CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass PS5 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
+

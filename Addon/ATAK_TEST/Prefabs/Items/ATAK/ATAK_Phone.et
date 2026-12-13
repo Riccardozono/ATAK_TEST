@@ -1,0 +1,65 @@
+GenericEntity : "{7CEEC3FF35A201A2}Prefabs/Items/Core/Compass_Base.et" {
+ ID "A7A1000000000010"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "ATAK Phone"
+     Description "Telefono tattico: mappa nativa, GPS e punti personali. Equipaggia per aprire ATAK."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     Weight 0.2
+     SizeSetupStrategy Manual
+     ItemDimensions 8 15 2
+     ItemVolume 240
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{A7A1000000000011}" {
+     AnimationAttachments {
+      AnimationAttachmentInfo "{A7A1000000000012}" {
+       AnimGraph "{E229765B522AB7E9}Assets/Items/Equipment/workspaces/Compass_SY183.agr"
+       AnimInstance "{9CF241CBEEC2B0AB}Assets/Items/Equipment/workspaces/SY183_player.asi"
+       BindingName "Gadget"
+      }
+     }
+    }
+   }
+  }
+  MeshObject "{A7A1000000000013}" {
+   Object "{8C8FD4964F414DB5}Assets/ATAK/Phone/MobilePhone_01.xob"
+   Materials {
+    MaterialAssignClass "{A7A1000000000014}" {
+     SourceMaterial "Phone_Main"
+     AssignedMaterial "{EDA2EA5044FC493F}Assets/ATAK/Phone/Data/Phone_Main.emat"
+    }
+    MaterialAssignClass "{A7A1000000000015}" {
+     SourceMaterial "Phone_Emission"
+     AssignedMaterial "{038DB8B659364B9F}Assets/ATAK/Phone/Data/Phone_Emission.emat"
+    }
+    MaterialAssignClass "{A7A1000000000016}" {
+     SourceMaterial "Phone_Alpha"
+     AssignedMaterial "{C578DB00499B47D5}Assets/ATAK/Phone/Data/Phone_Alpha.emat"
+    }
+   }
+   InheritVisibility 1
+  }
+  RigidBody "{A7A1000000000017}" {
+   Mass 0.2
+   ModelGeometry 1
+  }
+  ATK_PhoneGadgetComponent "{A7A1000000000018}" {
+   m_eAnimVariable SY183
+  }
+  ATK_PhoneDisplayComponent "{A7A3000000000006}" { }
+  ActionsManagerComponent "{508AB5952B584B2E}" {
+   additionalActions {
+    ATK_OpenPhoneAction "{A7A1000000000019}" {
+     ParentContextList { "default" }
+     UIInfo SCR_ActionUIInfo "{A7A100000000001A}" {
+      Name "Apri ATAK"
+     }
+    }
+   }
+  }
+ }
+}
+

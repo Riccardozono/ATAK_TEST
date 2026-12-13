@@ -1,0 +1,50 @@
+MetaFileClass {
+ Name "{A7A3000000000010}Assets/ATAK/ChestMount/ATK_ChestBase.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{87EA3BCDC68D5973}" {
+     SourceMaterial "ATK_Rubber"
+     AssignedMaterial "{AF3FC826D754A7E1}Assets/ATAK/ChestMount/ATK_Rubber.emat"
+    }
+    MaterialAssignClass "{A7A3000000000100}" {
+     SourceMaterial "ATK_Holder"
+     AssignedMaterial "{F0E352174C4D4C61}Assets/ATAK/ChestMount/ATK_Holder.emat"
+    }
+    MaterialAssignClass "{A7A3000000000101}" {
+     SourceMaterial "ATK_Hardware"
+     AssignedMaterial "{DE5B369315AC4A96}Assets/ATAK/ChestMount/ATK_Hardware.emat"
+    }
+   }
+   MeshParams {
+    MeshParam ATK_ChestBase {
+    }
+   }
+   Common TXOCommonClass "{A7A3000000000102}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.0"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{A7A3000000000103}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{A7A3000000000104}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{A7A3000000000105}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{A7A3000000000106}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{A7A3000000000107}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{4DB214BC62D14D01}Configs/ATAK/ATAK_ArsenalItems.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass PS5 : PC {
+  }
+ }
+}
+

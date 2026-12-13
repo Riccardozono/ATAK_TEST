@@ -1,0 +1,9 @@
+MatPBRBasic {
+ BlendMode AlphaBlend
+ ZWrite 0
+ Sort translucent
+ BCRMap "{639BE015E41C42A8}Assets/ATAK/Phone/Textures/Phone_Alpha_BCR.edds"
+ NMOMap "{5F70561AB11F4C70}Assets/ATAK/Phone/Textures/Phone_Alpha_NMO.edds"
+ OpacityMap "{8DF4DDED31BC4020}Assets/ATAK/Phone/Textures/Phone_Alpha_Opacity.edds"
+}
+

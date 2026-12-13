@@ -1,0 +1,56 @@
+FrameWidgetClass {
+ Name "ATKScreenRoot"
+ Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 1024 OffsetRight -1024 SizeY 512 OffsetBottom -512 }
+ {
+  RTTextureWidgetClass {
+   Name "PhoneRT"
+   Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 1024 OffsetRight -1024 SizeY 512 OffsetBottom -512 }
+   {
+    ImageWidgetClass { Name "ScreenBackground" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 1024 OffsetRight -1024 SizeY 512 OffsetBottom -512 } Color 0.008 0.025 0.028 1 }
+    TextWidgetClass { Name "Title" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 81 OffsetLeft 81 PositionY 8 OffsetTop 8 SizeX 290 OffsetRight -371 SizeY 38 OffsetBottom -46 } Color 0.18 0.94 0.83 1 Text "ATAK / GPS" "Font Size" 30 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+
+    TextWidgetClass { Name "GPS" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 380 OffsetLeft 380 PositionY 11 OffsetTop 11 SizeX 395 OffsetRight -775 SizeY 34 OffsetBottom -45 } Color 0.88 0.96 0.94 1 Text "Acquisizione GPS..." "Font Size" 26 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+
+    FrameWidgetClass {
+     Name "MapViewport"
+     Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 12 OffsetLeft 12 PositionY 50 OffsetTop 50 SizeX 1000 OffsetRight -1012 SizeY 388 OffsetBottom -438 }
+     Clipping True
+     {
+      FrameWidgetClass : "{0651202E9F2646DE}UI/layouts/Map/Map.layout" {
+       Name "MapFrame"
+       Slot FrameWidgetSlot { Anchor 0 0 1 1 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 0 OffsetRight 0 SizeY 0 OffsetBottom 0 }
+      }
+      FrameWidgetClass {
+       Name "PlayerPosition"
+       Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 20 OffsetRight -20 SizeY 20 OffsetBottom -20 }
+       "Z Order" 22
+       {
+        ImageWidgetClass { Name "GPSBorder" Slot FrameWidgetSlot { Anchor 0 0 1 1 } Color 0.035 0.055 0.07 1 }
+        ImageWidgetClass { Name "GPSDot" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 3 OffsetLeft 3 PositionY 3 OffsetTop 3 SizeX 14 OffsetRight -17 SizeY 14 OffsetBottom -17 } Color 0.04 0.95 1 1 }
+       }
+      }
+
+      TextWidgetClass { Name "CenterCrosshair" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 490 OffsetLeft 490 PositionY 176 OffsetTop 176 SizeX 26 OffsetRight -516 SizeY 38 OffsetBottom -214 } Color 0.02 0.075 0.1 1 Text "+" "Font Size" 34 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+
+     }
+    }
+    ImageWidgetClass { Name "BgOut" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 71 OffsetLeft 71 PositionY 444 OffsetTop 444 SizeX 74 OffsetRight -145 SizeY 49 OffsetBottom -493 } Color 0.07 0.16 0.21 1 }
+    TextWidgetClass { Name "LabelOut" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 98 OffsetLeft 98 PositionY 450 OffsetTop 450 SizeX 47 OffsetRight -145 SizeY 39 OffsetBottom -489 } Color 0.88 0.96 0.94 1 Text "–" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    ImageWidgetClass { Name "BgIn" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 149 OffsetLeft 149 PositionY 444 OffsetTop 444 SizeX 74 OffsetRight -223 SizeY 49 OffsetBottom -493 } Color 0.07 0.16 0.21 1 }
+    TextWidgetClass { Name "LabelIn" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 176 OffsetLeft 176 PositionY 450 OffsetTop 450 SizeX 47 OffsetRight -223 SizeY 39 OffsetBottom -489 } Color 0.88 0.96 0.94 1 Text "+" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    ImageWidgetClass { Name "BgGPS" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 227 OffsetLeft 227 PositionY 444 OffsetTop 444 SizeX 166 OffsetRight -393 SizeY 49 OffsetBottom -493 } Color 0.015 0.26 0.25 1 }
+    TextWidgetClass { Name "LabelGPS" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 252 OffsetLeft 252 PositionY 450 OffsetTop 450 SizeX 141 OffsetRight -393 SizeY 39 OffsetBottom -489 } Color 0.88 0.96 0.94 1 Text "GPS   Ctrl+G" "Font Size" 25 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    ImageWidgetClass { Name "BgAdd" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 397 OffsetLeft 397 PositionY 444 OffsetTop 444 SizeX 193 OffsetRight -590 SizeY 49 OffsetBottom -493 } Color 0.08 0.19 0.23 1 }
+    TextWidgetClass { Name "LabelAdd" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 429 OffsetLeft 429 PositionY 450 OffsetTop 450 SizeX 161 OffsetRight -590 SizeY 39 OffsetBottom -489 } Color 0.88 0.96 0.94 1 Text "Punto   Invio" "Font Size" 25 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    ImageWidgetClass { Name "BgUndo" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 594 OffsetLeft 594 PositionY 444 OffsetTop 444 SizeX 176 OffsetRight -770 SizeY 49 OffsetBottom -493 } Color 0.08 0.19 0.23 1 }
+    TextWidgetClass { Name "LabelUndo" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 642 OffsetLeft 642 PositionY 450 OffsetTop 450 SizeX 128 OffsetRight -770 SizeY 39 OffsetBottom -489 } Color 0.88 0.96 0.94 1 Text "Annulla" "Font Size" 25 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    ImageWidgetClass { Name "BgReturn" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 774 OffsetLeft 774 PositionY 444 OffsetTop 444 SizeX 179 OffsetRight -953 SizeY 49 OffsetBottom -493 } Color 0.07 0.16 0.21 1 }
+    TextWidgetClass { Name "LabelReturn" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 799 OffsetLeft 799 PositionY 450 OffsetTop 450 SizeX 154 OffsetRight -953 SizeY 39 OffsetBottom -489 } Color 0.88 0.96 0.94 1 Text "Esci   Ctrl+P" "Font Size" 25 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+
+    TextWidgetClass { Name "Status" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 773 OffsetLeft 773 PositionY 11 OffsetTop 11 SizeX 201 OffsetRight -974 SizeY 34 OffsetBottom -45 } Color 1 0.78 0.38 1 Text "AVVIO" "Font Size" 25 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+
+
+   }
+  }
+ }
+}

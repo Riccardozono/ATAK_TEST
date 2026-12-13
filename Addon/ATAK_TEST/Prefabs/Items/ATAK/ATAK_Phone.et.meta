@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{A7A1000000000010}Prefabs/Items/ATAK/ATAK_Phone.et"
+ Configurations {
+ EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+ }
+}
+
