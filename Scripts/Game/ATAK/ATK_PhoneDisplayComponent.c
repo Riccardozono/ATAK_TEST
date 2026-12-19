@@ -16,6 +16,11 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  protected RTTextureWidget m_Render;
  protected Widget m_Viewport;
  protected Widget m_PlayerMarker;
+ protected TextWidget m_CompassLeft;
+ protected TextWidget m_CompassHeading;
+ protected TextWidget m_CompassRight;
+ protected TextWidget m_Elevation;
+ protected Widget m_CompassIndex;
  protected Widget m_Bearing;
  protected Widget m_Needle;
  protected Widget m_Crosshair;
@@ -89,6 +94,11 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   m_Render = RTTextureWidget.Cast(m_Root.FindAnyWidget("PhoneRT"));
   m_Viewport = m_Root.FindAnyWidget("MapViewport");
   m_PlayerMarker = m_Root.FindAnyWidget("PlayerPosition");
+  m_CompassLeft = TextWidget.Cast(m_Root.FindAnyWidget("CompassLeft"));
+  m_CompassHeading = TextWidget.Cast(m_Root.FindAnyWidget("CompassHeading"));
+  m_CompassRight = TextWidget.Cast(m_Root.FindAnyWidget("CompassRight"));
+  m_Elevation = TextWidget.Cast(m_Root.FindAnyWidget("Elevation"));
+  m_CompassIndex = m_Root.FindAnyWidget("CompassIndex");
   m_Bearing = m_Root.FindAnyWidget("Bearing");
   m_Needle = m_Root.FindAnyWidget("Needle");
   m_Crosshair = m_Root.FindAnyWidget("CenterCrosshair");
@@ -98,7 +108,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   m_GPS = TextWidget.Cast(m_Root.FindAnyWidget("GPS"));
   m_Status = TextWidget.Cast(m_Root.FindAnyWidget("Status"));
   m_Title = TextWidget.Cast(m_Root.FindAnyWidget("Title"));
-  if (!m_Render || !m_Viewport || !m_PlayerMarker || !m_GPS || !m_Status || !m_Title || !m_Bearing || !m_Needle || !m_Shade || !m_Crosshair || !m_Action || !m_Undo)
+  if (!m_CompassLeft || !m_CompassHeading || !m_CompassRight || !m_Elevation || !m_CompassIndex || !m_Render || !m_Viewport || !m_PlayerMarker || !m_GPS || !m_Status || !m_Title || !m_Bearing || !m_Needle || !m_Shade || !m_Crosshair || !m_Action || !m_Undo)
   {
    DestroyDisplay();
    return false;
@@ -235,6 +245,11 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   m_Viewport = null;
   m_GPS = null;
   m_PlayerMarker = null;
+  m_CompassLeft = null;
+  m_CompassHeading = null;
+  m_CompassRight = null;
+  m_Elevation = null;
+  m_CompassIndex = null;
   m_Bearing = null;
   m_Needle = null;
   m_Crosshair = null;
@@ -627,7 +642,20 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    float dy = -22 * Math.Cos(rad);
    FrameSlot.SetPos(m_Bearing, 22 + dx, 22 + dy);
    FrameSlot.SetPos(m_Needle, 25 + dx, 25 + dy);
-   m_GPS.SetText(string.Format("GR %1   %2 m   %3 %4°", SCR_MapEntity.GetGridLabel(p), Math.Round(p[1]), Compass(heading), heading));
+   // World X/Z in metres, always relative to the wearer even in free pan.
+   m_GPS.SetText(string.Format("GR %1   E %2   N %3", SCR_MapEntity.GetGridLabel(p), Math.Round(p[0]), Math.Round(p[2])));
+   m_Elevation.SetText(string.Format("%1 m", Math.Round(p[1])));
+   m_CompassLeft.SetText(Compass((heading + 315) % 360));
+   m_CompassRight.SetText(Compass((heading + 45) % 360));
+   string azimuth = heading.ToString();
+   if (heading < 10)
+    azimuth = "00" + azimuth;
+   else if (heading < 100)
+    azimuth = "0" + azimuth;
+   m_CompassHeading.SetText(string.Format("%1  %2°", Compass(heading), azimuth));
+   // Offset from the nearest 45 degree sector, including the north crossing.
+   int offset = (heading + 22) % 45 - 22;
+   FrameSlot.SetPos(m_CompassIndex, 731 + offset * 2, 113);
   }
   if (m_Points.Count() != ATK_PhoneState.Points.Count())
    RefreshPoints();
@@ -649,7 +677,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   if (m_FeedbackTime > 0)
    m_Status.SetText(m_Feedback);
   else if (m_Hinge)
-   m_Status.SetText(string.Format("%1/32     %2°", ATK_PhoneState.Points.Count(), Math.Round(m_HingeAngle)));
+   m_Status.SetText(string.Format("%1/32     %2Â°", ATK_PhoneState.Points.Count(), Math.Round(m_HingeAngle)));
   else
    m_Status.SetText(string.Format("PUNTI  %1/32", ATK_PhoneState.Points.Count()));
  }
