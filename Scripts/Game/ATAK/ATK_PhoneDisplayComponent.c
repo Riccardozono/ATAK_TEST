@@ -132,7 +132,10 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    close = "R1+Triangolo  Chiudi";
    markers = "R1+Quadrato  +    R1+Cerchio  -";
   }
-  axes.SetText(string.Format("D-pad  Muovi       %1 + su/giu  Zoom       %1 + sx/dx  Inclina", shoulder));
+  string axesText = "D-pad  Muovi       " + shoulder + " + su/giu  Zoom";
+  if (m_Hinge)
+   axesText += "       " + shoulder + " + sx/dx  Inclina";
+  axes.SetText(axesText);
   if (m_Hinge)
    navigation = navigation + "     " + close;
   points.SetText(markers);
@@ -188,10 +191,10 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    return;
   SCR_MapEntity.GetOnMapOpenComplete().Remove(OnMapReady);
   SCR_MapEntity.GetOnMapClose().Remove(OnMapClosed);
+  ClearPointWidgets();
   if (OwnsMap())
    m_Map.CloseMap();
   m_Ready = false;
-  m_Points.Clear();
   // Detach before removing the widget hierarchy, as required by RTTextureWidget.
   if (m_Render && m_RenderEntity && !m_RenderEntity.IsDeleted())
    m_Render.RemoveRenderTarget(m_RenderEntity);
@@ -538,11 +541,17 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    FrameSlot.SetPos(marker, GetGame().GetWorkspace().DPIUnscale(x) - anchorX, GetGame().GetWorkspace().DPIUnscale(y) - anchorY);
  }
 
- protected void RefreshPoints()
+ protected void ClearPointWidgets()
  {
   foreach (Widget point : m_Points)
-   point.RemoveFromHierarchy();
+   if (point)
+    point.RemoveFromHierarchy();
   m_Points.Clear();
+ }
+
+ protected void RefreshPoints()
+ {
+  ClearPointWidgets();
   foreach (int index, vector p : ATK_PhoneState.Points)
   {
    Widget marker = GetGame().GetWorkspace().CreateWidgets("{A7A1000000000003}UI/Layouts/ATAK/Point.layout", m_Viewport);

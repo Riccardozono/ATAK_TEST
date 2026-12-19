@@ -170,7 +170,7 @@ class ATK_MountedPhoneComponent : ScriptComponent
   {
    stockOffset = "0.0009 0.2004 0.1423";
    // Keep the hinge at chest height but seat the backplate at the patch depth.
-   phoneOffset = Vector(0.008768, 0.272192, stockOffset[2]);
+   phoneOffset = Vector(-0.027232, 0.272192, stockOffset[2]);
   }
   else if (slotName == "TopChestVelctro" && prefab.Contains("Prefabs/Characters/Vests/Vest_PCGen_III/"))
   {
@@ -396,5 +396,4 @@ class ATK_AttachPatchAction : RHS_AttachToClothAction
   return item && ATK_MountedPhoneComponent.IsFrontPatchSlot(item.GetParentSlot());
  }
 }
-
 
