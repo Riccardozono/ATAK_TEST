@@ -20,6 +20,8 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  protected Widget m_Needle;
  protected Widget m_Crosshair;
  protected Widget m_Shade;
+ protected Widget m_PadGuide;
+ protected bool m_PadActive;
  protected TextWidget m_Action;
  protected TextWidget m_Undo;
  protected TextWidget m_GPS;
@@ -91,6 +93,14 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    DestroyDisplay();
    return false;
   }
+  m_PadGuide = m_Root.FindAnyWidget("PadGuide");
+  if (m_PadGuide)
+  {
+   m_PadGuide.SetVisible(false);
+   m_PadActive = false;
+   ConfigurePadGuide(System.GetPlatform() == EPlatform.PS5);
+   UpdatePadGuide();
+  }
   m_Crosshair.SetVisible(false);
   m_PlayerMarker.SetVisible(false);
   if (!m_Hinge)
@@ -101,6 +111,43 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   SCR_MapEntity.GetOnMapOpenComplete().Insert(OnMapReady);
   SCR_MapEntity.GetOnMapClose().Insert(OnMapClosed);
   return true;
+ }
+
+ // The game maps the same face-button positions on Xbox and PlayStation.
+ protected void ConfigurePadGuide(bool playStation)
+ {
+  TextWidget axes = TextWidget.Cast(m_PadGuide.FindAnyWidget("PadAxes"));
+  TextWidget points = TextWidget.Cast(m_PadGuide.FindAnyWidget("PadPoints"));
+  TextWidget nav = TextWidget.Cast(m_PadGuide.FindAnyWidget("PadNavigation"));
+  if (!axes || !points || !nav)
+   return;
+  string shoulder = "RB";
+  string navigation = "RB+A  GPS";
+  string close = "RB+Y  Chiudi";
+  string markers = "RB+X  Punto    RB+B  Annulla";
+  if (playStation)
+  {
+   shoulder = "R1";
+   navigation = "R1+Croce  GPS";
+   close = "R1+Triangolo  Chiudi";
+   markers = "R1+Quadrato  +    R1+Cerchio  -";
+  }
+  axes.SetText(string.Format("D-pad  Muovi       %1 + su/giu  Zoom       %1 + sx/dx  Inclina", shoulder));
+  if (m_Hinge)
+   navigation = navigation + "     " + close;
+  points.SetText(markers);
+  nav.SetText(navigation);
+ }
+
+ protected void UpdatePadGuide()
+ {
+  if (!m_PadGuide)
+   return;
+  bool active = GetGame().GetInputManager().GetLastUsedInputDevice() == EInputDeviceType.GAMEPAD;
+  if (active == m_PadActive)
+   return;
+  m_PadActive = active;
+  m_PadGuide.SetVisible(active);
  }
 
  protected bool OwnsMap()
@@ -159,6 +206,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   m_Needle = null;
   m_Crosshair = null;
   m_Shade = null;
+  m_PadGuide = null;
   m_Action = null;
   m_Undo = null;
   m_Status = null;
@@ -392,6 +440,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   if (m_Timer < 0.05)
    return;
   m_Timer = 0;
+  UpdatePadGuide();
   if (!OwnsMap())
   {
    m_Ready = false;
