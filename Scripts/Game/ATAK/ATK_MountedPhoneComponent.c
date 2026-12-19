@@ -8,6 +8,8 @@ class ATK_MountedPhoneComponent : ScriptComponent
  protected ATK_PhoneDisplayComponent m_Display;
  protected IEntity m_FallbackCarrier;
  protected IEntity m_FallbackVisual;
+ [Attribute("{A7A5000000000001}Prefabs/Items/ATAK/ATK_ChestMountVisual.et", UIWidgets.ResourceNamePicker, "Carrier mount without a patch slot", "et")]
+ protected ResourceName m_sFallbackModel;
  protected bool m_Listening;
  protected float m_IdleCheck;
 
@@ -93,7 +95,7 @@ class ATK_MountedPhoneComponent : ScriptComponent
   if (!animation.GetBoneMatrix(spine, bone))
    return false;
 
-  Resource model = Resource.Load("{A7A5000000000001}Prefabs/Items/ATAK/ATK_ChestMountVisual.et");
+  Resource model = Resource.Load(m_sFallbackModel);
   if (!model || !model.IsValid())
    return false;
   EntitySpawnParams params = new EntitySpawnParams();
@@ -170,15 +172,26 @@ class ATK_MountedPhoneComponent : ScriptComponent
   {
    stockOffset = "0.0009 0.2004 0.1423";
    // Keep the hinge at chest height but seat the backplate at the patch depth.
-   phoneOffset = Vector(-0.027232, 0.272192, stockOffset[2]);
+   phoneOffset = Vector(-0.027232, 0.284192, stockOffset[2]);
   }
   else if (slotName == "TopChestVelctro" && prefab.Contains("Prefabs/Characters/Vests/Vest_PCGen_III/"))
   {
    stockOffset = "0.0212 0.2454 0.1564";
-   phoneOffset = "0.0062 0.2914 0.1794";
+   phoneOffset = "0.0062 0.2994 0.1794";
   }
   else
+  {
+   // Preserve the carrier's own patch depth and orientation. Only lift low
+   // mounts within the known chest range. Reapplying this is idempotent.
+   vector local[4];
+   item.GetLocalTransform(local);
+   if (local[1][1] > 0.85 && local[3][1] >= 0.19 && local[3][1] < 0.265 && local[3][2] > 0.08 && local[3][2] < 0.22)
+   {
+    local[3] = Vector(local[3][0], 0.265, local[3][2]);
+    item.SetLocalTransform(local);
+   }
    return;
+  }
 
   // Change the phone's own transform only. The next patch uses the original slot.
   vector transform[4];

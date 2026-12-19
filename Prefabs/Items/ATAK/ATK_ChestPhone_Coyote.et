@@ -1,0 +1,42 @@
+GameEntity : "{86742CC8138EDDFE}Prefabs/Items/ATAK/ATK_ChestPhone.et" {
+ ID "86742CC8138EDDFE"
+ components {
+  InventoryItemComponent "{5DB09136B1C985CE}" {
+   Attributes SCR_ItemAttributeCollection "{5DB09136B1C985C1}" {
+    ItemDisplayName SCR_ItemHintUIInfo "{5DB09136B1C985EB}" {
+     Name "ATAK - Portatelefono da petto / Coyote"
+    }
+   }
+  }
+  MeshObject "{5DB09136B1C985B5}" {
+   Materials {
+    MaterialAssignClass "{A7A6B00000000142}" {
+     SourceMaterial "ATK_Holder"
+     AssignedMaterial "{A7A6B00000000012}Assets/ATAK/ChestMount/ATK_Holder_Coyote.emat"
+    }
+   }
+  }
+  BaseLoadoutClothComponent "{5DB09136B1C9859A}" {
+   WornMaterialsOverride {
+    "{A7A6B00000000012}Assets/ATAK/ChestMount/ATK_Holder_Coyote.emat"
+    "{AF3FC826D754A7E1}Assets/ATAK/ChestMount/ATK_Rubber.emat"
+    "{DE5B369315AC4A96}Assets/ATAK/ChestMount/ATK_Hardware.emat"
+   }
+   ItemMaterialsOverride {
+    "{A7A6B00000000012}Assets/ATAK/ChestMount/ATK_Holder_Coyote.emat"
+    "{AF3FC826D754A7E1}Assets/ATAK/ChestMount/ATK_Rubber.emat"
+    "{DE5B369315AC4A96}Assets/ATAK/ChestMount/ATK_Hardware.emat"
+   }
+  }
+  SlotManagerComponent "{A7A3000000000014}" {
+   Slots {
+    EntitySlotInfo PhoneHinge {
+     Prefab "{A7A6B00000000022}Prefabs/Items/ATAK/ATK_ChestPanel_Coyote.et"
+    }
+   }
+  }
+  ATK_MountedPhoneComponent "{A7A2000000000103}" {
+   m_sFallbackModel "{A7A6B00000000032}Prefabs/Items/ATAK/ATK_ChestMountVisual_Coyote.et"
+  }
+ }
+}

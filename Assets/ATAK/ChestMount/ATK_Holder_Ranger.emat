@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{A7A6B00000000001}Assets/ATAK/ChestMount/ATK_Ranger_BCR.edds"
+ NMOMap "{F5164CADE7289953}Assets/ATAK/ChestMount/ATK_Black_NMO.edds"
+}

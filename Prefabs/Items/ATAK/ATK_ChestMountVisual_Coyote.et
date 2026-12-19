@@ -1,0 +1,24 @@
+GenericEntity {
+ ID "A7A5000000000001"
+ components {
+  Hierarchy "{A7A5000000000002}" { }
+  MeshObject "{A7A5000000000003}" {
+   Object "{A7A3000000000010}Assets/ATAK/ChestMount/ATK_ChestBase.xob"
+   Materials {
+    MaterialAssignClass "{A7A6B00000000132}" {
+     SourceMaterial "ATK_Holder"
+     AssignedMaterial "{A7A6B00000000012}Assets/ATAK/ChestMount/ATK_Holder_Coyote.emat"
+    }
+   }
+  }
+  SlotManagerComponent "{A7A5000000000004}" {
+   Slots {
+    EntitySlotInfo PhoneHinge {
+     Offset 0 -0.041 0.012
+     Prefab "{A7A6B00000000022}Prefabs/Items/ATAK/ATK_ChestPanel_Coyote.et"
+    }
+   }
+  }
+  ATK_PhoneDisplayComponent "{A7A5000000000005}" { }
+ }
+}

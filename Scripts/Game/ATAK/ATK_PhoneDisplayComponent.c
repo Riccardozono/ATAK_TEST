@@ -22,6 +22,16 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  protected Widget m_Shade;
  protected Widget m_PadGuide;
  protected bool m_PadActive;
+ protected Widget m_Dim;
+ protected Widget m_Hints;
+ protected Widget m_KeyGuide;
+ protected TextWidget m_ScaleText;
+ protected float m_HintTime;
+ protected float m_DimLevel;
+ protected bool m_Reading;
+ protected float m_TouchTime;
+ protected const float TAP_TIME = 0.46;
+ protected const float LATCH_TIME = 0.055;
  protected TextWidget m_Action;
  protected TextWidget m_Undo;
  protected TextWidget m_GPS;
@@ -93,14 +103,32 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    DestroyDisplay();
    return false;
   }
+  m_Dim = m_Root.FindAnyWidget("Dim");
+  m_Hints = m_Root.FindAnyWidget("Hints");
+  m_KeyGuide = m_Root.FindAnyWidget("KeyGuide");
+  m_ScaleText = TextWidget.Cast(m_Root.FindAnyWidget("ScaleText"));
   m_PadGuide = m_Root.FindAnyWidget("PadGuide");
-  if (m_PadGuide)
+  if (!m_Dim || !m_Hints || !m_KeyGuide || !m_ScaleText || !m_PadGuide)
   {
-   m_PadGuide.SetVisible(false);
-   m_PadActive = false;
-   ConfigurePadGuide(System.GetPlatform() == EPlatform.PS5);
-   UpdatePadGuide();
+   DestroyDisplay();
+   return false;
   }
+  if (m_Hinge)
+  {
+   TextWidget tools = TextWidget.Cast(m_KeyGuide.FindAnyWidget("Tools"));
+   if (tools)
+    tools.SetText("Ctrl+L   Luce           Ctrl+U   Lettura           Ctrl+Pag su/giu   Inclina");
+  }
+  else
+  {
+   Widget close = m_KeyGuide.FindAnyWidget("Return");
+   if (close)
+    close.SetVisible(false);
+  }
+  m_PadGuide.SetVisible(false);
+  m_PadActive = false;
+  ConfigurePadGuide(System.GetPlatform() == EPlatform.PS5);
+  UpdatePadGuide();
   m_Crosshair.SetVisible(false);
   m_PlayerMarker.SetVisible(false);
   if (!m_Hinge)
@@ -132,9 +160,9 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    close = "R1+Triangolo  Chiudi";
    markers = "R1+Quadrato  +    R1+Cerchio  -";
   }
-  string axesText = "D-pad  Muovi       " + shoulder + " + su/giu  Zoom";
+  string axesText = "D-pad  Muovi     " + shoulder + "+su/giu  Zoom     " + shoulder + "+L3  Luce";
   if (m_Hinge)
-   axesText += "       " + shoulder + " + sx/dx  Inclina";
+   axesText += "     " + shoulder + "+R3  Leggi     " + shoulder + "+sx/dx  Inclina";
   axes.SetText(axesText);
   if (m_Hinge)
    navigation = navigation + "     " + close;
@@ -151,6 +179,8 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    return;
   m_PadActive = active;
   m_PadGuide.SetVisible(active);
+  m_KeyGuide.SetVisible(!active);
+  m_HintTime = 5;
  }
 
  protected bool OwnsMap()
@@ -210,6 +240,10 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   m_Crosshair = null;
   m_Shade = null;
   m_PadGuide = null;
+  m_KeyGuide = null;
+  m_ScaleText = null;
+  m_Hints = null;
+  m_Dim = null;
   m_Action = null;
   m_Undo = null;
   m_Status = null;
@@ -246,8 +280,17 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    }
    if (!CreateDisplay())
     return;
+   ATK_PhoneState.LoadDisplay();
+   m_Reading = false;
+   m_OpenAngle = ATK_PhoneState.Tilt;
+   m_DimLevel = ATK_PhoneState.Light * 0.32;
+   m_Dim.SetOpacity(m_DimLevel);
+   m_HintTime = 5;
+   m_Hints.SetOpacity(1);
    SetEventMask(GetOwner(), EntityEvent.FRAME);
   }
+  else
+   ATK_PhoneState.SaveDisplay();
   m_Inspect = enabled;
   m_FeedbackTime = 0;
   if (m_Hinge)
@@ -267,6 +310,8 @@ class ATK_PhoneDisplayComponent : ScriptComponent
 
  protected void StartHingeMotion(float target, bool withHand)
  {
+  if (m_TouchTime > 0)
+   StopHandReach();
   float resume = 0;
   if (withHand && m_HingeMoving && m_MotionWithHand && m_HandPose)
    resume = HandPhase() * HAND_REACH_TIME;
@@ -304,7 +349,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
 
  protected float HandPhase()
  {
-  float remaining = HAND_REACH_TIME + m_SwingTime + HAND_RETURN_TIME - m_MotionTime;
+  float remaining = HAND_REACH_TIME + LATCH_TIME + m_SwingTime + HAND_RETURN_TIME - m_MotionTime;
   return Math.Clamp(Math.Min(m_MotionTime / HAND_REACH_TIME, remaining / HAND_RETURN_TIME), 0, 1);
  }
 
@@ -313,12 +358,21 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   return t * t * t * (10.0 + t * (6.0 * t - 15.0));
  }
 
+ protected void TouchScreen()
+ {
+  if (!m_Hinge || m_HingeMoving || m_HandPose || !m_Inspect)
+   return;
+  StartHandReach();
+  if (m_HandPose)
+   m_TouchTime = TAP_TIME;
+ }
+
  protected void UpdateHandPose()
  {
   if (!m_HandPose)
    return;
   ChimeraCharacter character = m_HandPose.GetCharacter();
-  if (!character || character.IsDeleted() || !m_Active || !m_HingeMoving || !m_MotionWithHand || !m_Hinge
+  if (!character || character.IsDeleted() || !m_Active || (m_TouchTime <= 0 && (!m_HingeMoving || !m_MotionWithHand)) || !m_Hinge
    || character != SCR_PlayerController.GetLocalControlledEntity() || GetOwner().GetRootParent() != character)
   {
    StopHandReach();
@@ -337,6 +391,18 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   // Keep the wrist just beyond the top left grip, clear of the display.
   vector target = transform[3] - transform[0] * 0.128 + transform[1] * 0.061 - transform[2] * 0.013;
   float fraction = HandPhase();
+  if (m_TouchTime > 0)
+  {
+   // Reach in from the left, pause for contact, clear the glass on release.
+   fraction = Math.Clamp(Math.Min((TAP_TIME - m_TouchTime) / 0.19, m_TouchTime / 0.21), 0, 1);
+   target = transform[3] - transform[0] * 0.084 + transform[1] * 0.047 - transform[2] * 0.032;
+  }
+  else
+  {
+   // Move the wrist inwards at the closed latch and back out as the lid rises.
+   float latch = 1 - EaseMotion(Math.Clamp(m_HingeAngle / 32.0, 0, 1));
+   target = target + (transform[0] * 0.024 + transform[1] * 0.011) * latch;
+  }
   // Approach around the bezel, returning to the exact grip during rotation.
   float arc = 4.0 * fraction * (1.0 - fraction);
   target = target + (transform[2] * 0.022 - transform[0] * 0.012) * arc;
@@ -348,6 +414,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  {
   if (!m_HandPose)
    return;
+  m_TouchTime = 0;
   m_HandPose.Reset();
   m_HandPose = null;
  }
@@ -362,7 +429,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   float release;
   if (m_MotionWithHand)
   {
-   start = HAND_REACH_TIME;
+   start = HAND_REACH_TIME + LATCH_TIME;
    swing = m_SwingTime;
    release = HAND_RETURN_TIME;
   }
@@ -404,10 +471,42 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   float angle = Math.Clamp(m_OpenAngle + change, MIN_OPEN_ANGLE, MAX_OPEN_ANGLE);
   if (angle == m_OpenAngle)
    return;
+  m_Reading = false;
   m_OpenAngle = angle;
+  ATK_PhoneState.SetDisplay(angle, ATK_PhoneState.Light);
+  m_HintTime = 3;
   // Queue changes during the grip so the hand does not jump mid-swing.
   if (!m_HingeMoving || !m_MotionWithHand)
    StartHingeMotion(angle, false);
+ }
+
+ protected void ToggleRead()
+ {
+  if (!m_Hinge || !m_Inspect)
+   return;
+  m_Reading = !m_Reading;
+  m_OpenAngle = ATK_PhoneState.Tilt;
+  if (m_Reading)
+   m_OpenAngle = MIN_OPEN_ANGLE;
+  if (!m_HingeMoving || !m_MotionWithHand)
+   StartHingeMotion(m_OpenAngle, false);
+  if (m_Reading)
+   Feedback("LETTURA");
+  else
+   Feedback("NORMALE");
+ }
+
+ protected void CycleLight()
+ {
+  if (!m_Inspect)
+   return;
+  ATK_PhoneState.SetDisplay(ATK_PhoneState.Tilt, (ATK_PhoneState.Light + 1) % 3);
+  if (ATK_PhoneState.Light == 2)
+   Feedback("NOTTE");
+  else if (ATK_PhoneState.Light == 1)
+   Feedback("RIDOTTA");
+  else
+   Feedback("GIORNO");
  }
 
  protected void TiltMore() { AdjustTilt(5); }
@@ -417,6 +516,8 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  {
   bool dimming = m_HingeMoving;
   AnimateHinge(timeSlice);
+  if (m_TouchTime > 0)
+   m_TouchTime = Math.Max(0, m_TouchTime - timeSlice);
   UpdateHandPose();
   if (m_Shade && dimming)
   {
@@ -437,6 +538,17 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    return;
   }
   GetGame().GetInputManager().ActivateContext("ATK_ScreenContext");
+  if (m_HintTime > 0)
+  {
+   m_HintTime = Math.Max(0, m_HintTime - timeSlice);
+   m_Hints.SetOpacity(Math.Clamp(m_HintTime / 0.32, 0, 1));
+  }
+  float dimTarget = ATK_PhoneState.Light * 0.32;
+  if (m_DimLevel != dimTarget)
+  {
+   m_DimLevel += Math.Clamp(dimTarget - m_DimLevel, -timeSlice * 2, timeSlice * 2);
+   m_Dim.SetOpacity(m_DimLevel);
+  }
   if (m_FeedbackTime > 0)
    m_FeedbackTime -= timeSlice;
   m_Timer += timeSlice;
@@ -455,9 +567,40 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    UpdateScreen();
  }
 
+ protected string Compass(int heading)
+ {
+  if (heading < 23 || heading >= 338) return "N";
+  if (heading < 68) return "NE";
+  if (heading < 113) return "E";
+  if (heading < 158) return "SE";
+  if (heading < 203) return "S";
+  if (heading < 248) return "SO";
+  if (heading < 293) return "O";
+  return "NO";
+ }
+
+ protected void UpdateScale()
+ {
+  if (m_ViewWidth <= 0 || m_ViewHeight <= 0)
+   return;
+  // Measure the 144 layout units of the bar in the actual map projection.
+  int left = Math.Round(m_ViewWidth * 0.4);
+  int right = left + Math.Round(m_ViewWidth * 144.0 / 1008.0);
+  int row = Math.Round(m_ViewHeight * 0.5);
+  float x1, z1, x2, z2;
+  m_Map.ScreenToWorld(left, row, x1, z1);
+  m_Map.ScreenToWorld(right, row, x2, z2);
+  int meters = Math.Round(Math.AbsFloat(x2 - x1));
+  if (meters > 0)
+   m_ScaleText.SetText(string.Format("%1 m", meters));
+  else
+   m_ScaleText.SetText("");
+ }
+
  protected void UpdateScreen()
  {
   UpdateMapViewport();
+  UpdateScale();
   IEntity player = SCR_PlayerController.GetLocalControlledEntity();
   if (player)
   {
@@ -478,7 +621,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    float dy = -22 * Math.Cos(rad);
    FrameSlot.SetPos(m_Bearing, 22 + dx, 22 + dy);
    FrameSlot.SetPos(m_Needle, 25 + dx, 25 + dy);
-   m_GPS.SetText(string.Format("GR %1    %2 m    %3°", SCR_MapEntity.GetGridLabel(p), Math.Round(p[1]), heading));
+   m_GPS.SetText(string.Format("GR %1   %2 m   %3 %4°", SCR_MapEntity.GetGridLabel(p), Math.Round(p[1]), Compass(heading), heading));
   }
   if (m_Points.Count() != ATK_PhoneState.Points.Count())
    RefreshPoints();
@@ -507,6 +650,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
 
  protected void Feedback(string message)
  {
+  m_HintTime = 3;
   m_Feedback = message;
   m_FeedbackTime = 1.25;
  }
@@ -528,7 +672,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  protected void ApplyMapView()
  {
   float zoom = Math.Clamp(m_Map.GetMinZoom() * m_ZoomFactor, m_Map.GetMinZoom(), m_Map.GetMaxZoom());
-  m_Map.ZoomPanSmooth(zoom, m_MapCenter[0], m_MapCenter[2], 0.1);
+  m_Map.ZoomPanSmooth(zoom, m_MapCenter[0], m_MapCenter[2], 0.16);
  }
 
  protected void PositionMarker(Widget marker, vector position, float anchorX, float anchorY)
@@ -569,6 +713,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   IEntity player = SCR_PlayerController.GetLocalControlledEntity();
   if (!m_Ready || !OwnsMap() || !player)
    return;
+  m_HintTime = Math.Max(3, m_HintTime);
   m_Follow = true;
   m_MapCenter = player.GetOrigin();
   ApplyMapView();
@@ -578,8 +723,9 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  {
   if (!m_Ready || !OwnsMap())
    return;
+  m_HintTime = 3;
   m_Follow = false;
-  float step = m_ViewWidth * 0.08 / Math.Max(0.001, m_Map.GetCurrentZoom());
+  float step = m_ViewWidth * 0.06 / Math.Max(0.001, m_Map.GetCurrentZoom());
   m_MapCenter[0] = Math.Clamp(m_MapCenter[0] + x * step, 0, m_Map.GetMapSizeX());
   m_MapCenter[2] = Math.Clamp(m_MapCenter[2] + z * step, 0, m_Map.GetMapSizeY());
   ApplyMapView();
@@ -589,6 +735,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  {
   if (!m_Ready || !OwnsMap())
    return;
+  m_HintTime = 3;
   float maxFactor = m_Map.GetMaxZoom() / Math.Max(0.001, m_Map.GetMinZoom());
   m_ZoomFactor = Math.Clamp(m_ZoomFactor * multiplier, 1, maxFactor);
   ApplyMapView();
@@ -613,6 +760,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   float x, z;
   m_Map.GetMapCenterWorldPosition(x, z);
   ATK_PhoneState.Points.Insert(Vector(x, GetGame().GetWorld().GetSurfaceY(x, z), z));
+  TouchScreen();
   Feedback(string.Format("P%1 SALVATO", ATK_PhoneState.Points.Count()));
   RefreshPoints();
  }
@@ -626,6 +774,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    Feedback("VUOTO");
    return;
   }
+  TouchScreen();
   Feedback(string.Format("P%1 TOLTO", ATK_PhoneState.Points.Count()));
   ATK_PhoneState.Points.Remove(ATK_PhoneState.Points.Count() - 1);
   RefreshPoints();
@@ -649,6 +798,8 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    input.AddActionListener("ATK_East", EActionTrigger.DOWN, East);
    input.AddActionListener("ATK_TiltMore", EActionTrigger.DOWN, TiltMore);
    input.AddActionListener("ATK_TiltLess", EActionTrigger.DOWN, TiltLess);
+   input.AddActionListener("ATK_Light", EActionTrigger.DOWN, CycleLight);
+   input.AddActionListener("ATK_Read", EActionTrigger.DOWN, ToggleRead);
   }
   else
   {
@@ -663,6 +814,8 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    input.RemoveActionListener("ATK_East", EActionTrigger.DOWN, East);
    input.RemoveActionListener("ATK_TiltMore", EActionTrigger.DOWN, TiltMore);
    input.RemoveActionListener("ATK_TiltLess", EActionTrigger.DOWN, TiltLess);
+   input.RemoveActionListener("ATK_Light", EActionTrigger.DOWN, CycleLight);
+   input.RemoveActionListener("ATK_Read", EActionTrigger.DOWN, ToggleRead);
   }
   m_Listening = add;
  }
@@ -672,6 +825,8 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   if (System.IsConsoleApp() || !GetGame())
    return;
   GetGame().GetCallqueue().Remove(SetInspect);
+  if (m_Inspect)
+   ATK_PhoneState.SaveDisplay();
   StopHandReach();
   m_Inspect = false;
   SetListeners(false);

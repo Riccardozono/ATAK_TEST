@@ -25,6 +25,8 @@ modded class SCR_KeybindSetting
     AddPhoneBinding(category, "ATK_West", "Telefono: scorri a ovest");
     AddPhoneBinding(category, "ATK_East", "Telefono: scorri a est");
     AddPhoneBinding(category, "ATK_TiltMore", "Telefono: aumenta l'inclinazione");
+    AddPhoneBinding(category, "ATK_Light", "Telefono: Luminosita display");
+    AddPhoneBinding(category, "ATK_Read", "Telefono: Posizione di lettura");
     AddPhoneBinding(category, "ATK_TiltLess", "Telefono: riduci l'inclinazione");
     m_KeybindConfig.m_KeyBindingCategories.Insert(category);
    }
@@ -42,4 +44,3 @@ modded class SCR_KeybindSetting
   category.m_KeyBindingEntries.Insert(entry);
  }
 }
-

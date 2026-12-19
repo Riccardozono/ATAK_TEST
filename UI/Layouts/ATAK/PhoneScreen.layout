@@ -11,11 +11,11 @@ FrameWidgetClass {
     ImageWidgetClass { Name "ScreenBackground" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 1024 OffsetRight -1024 SizeY 512 OffsetBottom -512 } "Z Order" 0 Color 0.008 0.018 0.032 1 }
     ImageWidgetClass { Name "ModeStrip" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 66 OffsetLeft 66 PositionY 12 OffsetTop 12 SizeX 6 OffsetRight -72 SizeY 30 OffsetBottom -42 } "Z Order" 0 Color 0.05 0.98 0.91 1 }
     TextWidgetClass { Name "Title" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 84 OffsetLeft 84 PositionY 6 OffsetTop 6 SizeX 206 OffsetRight -290 SizeY 42 OffsetBottom -48 } Color 0.05 0.98 0.91 1 Text "ATAK   GPS" "Font Size" 32 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
-    TextWidgetClass { Name "GPS" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 296 OffsetLeft 296 PositionY 7 OffsetTop 7 SizeX 404 OffsetRight -700 SizeY 41 OffsetBottom -48 } Color 0.95 0.99 1 1 Text "Ricerca GPS" "Font Size" 31 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
-    TextWidgetClass { Name "Status" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 706 OffsetLeft 706 PositionY 8 OffsetTop 8 SizeX 216 OffsetRight -922 SizeY 39 OffsetBottom -47 } Color 1 0.7 0.15 1 Text "AVVIO" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    TextWidgetClass { Name "GPS" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 288 OffsetLeft 288 PositionY 7 OffsetTop 7 SizeX 432 OffsetRight -720 SizeY 41 OffsetBottom -48 } Color 0.95 0.99 1 1 Text "Ricerca GPS" "Font Size" 31 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    TextWidgetClass { Name "Status" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 738 OffsetLeft 738 PositionY 7 OffsetTop 7 SizeX 220 OffsetRight -958 SizeY 40 OffsetBottom -47 } Color 1 0.7 0.15 1 Text "AVVIO" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
     FrameWidgetClass {
      Name "MapViewport"
-     Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 8 OffsetLeft 8 PositionY 54 OffsetTop 54 SizeX 1008 OffsetRight -1016 SizeY 400 OffsetBottom -454 }
+     Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 8 OffsetLeft 8 PositionY 54 OffsetTop 54 SizeX 1008 OffsetRight -1016 SizeY 452 OffsetBottom -506 }
      "Z Order" 0 Clipping True
      {
       FrameWidgetClass : "{0651202E9F2646DE}UI/layouts/Map/Map.layout" {
@@ -36,7 +36,7 @@ FrameWidgetClass {
       }
       FrameWidgetClass {
        Name "CenterCrosshair"
-       Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 482 OffsetLeft 482 PositionY 178 OffsetTop 178 SizeX 44 OffsetRight -526 SizeY 44 OffsetBottom -222 }
+       Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 482 OffsetLeft 482 PositionY 204 OffsetTop 204 SizeX 44 OffsetRight -526 SizeY 44 OffsetBottom -248 }
        "Z Order" 23
        {
         ImageWidgetClass { Name "Outline0" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX -1 OffsetLeft -1 PositionY 19 OffsetTop 19 SizeX 15 OffsetRight -14 SizeY 6 OffsetBottom -25 } "Z Order" 0 Color 0.95 0.99 1 1 }
@@ -51,23 +51,32 @@ FrameWidgetClass {
       }
      }
     }
-    ImageWidgetClass { Name "Footer" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 454 OffsetTop 454 SizeX 1024 OffsetRight -1024 SizeY 58 OffsetBottom -512 } "Z Order" 0 Color 0.025 0.075 0.115 1 }
-    TextWidgetClass { Name "Zoom" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 70 OffsetLeft 70 PositionY 461 OffsetTop 461 SizeX 172 OffsetRight -242 SizeY 40 OffsetBottom -501 } Color 0.95 0.99 1 1 Text "- / +   Zoom" "Font Size" 30 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
-    TextWidgetClass { Name "Action" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 232 OffsetLeft 232 PositionY 459 OffsetTop 459 SizeX 200 OffsetRight -432 SizeY 40 OffsetBottom -499 } Color 0.05 0.98 0.91 1 Text "Invio   Punto" "Font Size" 30 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
-    TextWidgetClass { Name "Undo" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 521 OffsetLeft 521 PositionY 459 OffsetTop 459 SizeX 222 OffsetRight -743 SizeY 39 OffsetBottom -498 } Color 0.95 0.99 1 1 Text "Backspace   Annulla" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
-    TextWidgetClass { Name "Return" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 751 OffsetLeft 751 PositionY 459 OffsetTop 459 SizeX 213 OffsetRight -964 SizeY 39 OffsetBottom -498 } Color 0.95 0.99 1 1 Text "Ctrl+P   Chiudi" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
-    FrameWidgetClass {
-     Name "PadGuide"
-     Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 416 OffsetTop 416 SizeX 1024 OffsetRight -1024 SizeY 96 OffsetBottom -512 }
-     "Z Order" 32
+    ImageWidgetClass { Name "ScalePlate" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 42 OffsetLeft 42 PositionY 68 OffsetTop 68 SizeX 174 OffsetRight -216 SizeY 48 OffsetBottom -116 } "Z Order" 25 Color 0.006 0.016 0.029 0.96 }
+    TextWidgetClass { Name "ScaleText" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 57 OffsetLeft 57 PositionY 69 OffsetTop 69 SizeX 150 OffsetRight -207 SizeY 33 OffsetBottom -102 } "Z Order" 26 Color 0.95 0.99 1 1 Text "" "Font Size" 27 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    ImageWidgetClass { Name "ScaleBar" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 57 OffsetLeft 57 PositionY 104 OffsetTop 104 SizeX 144 OffsetRight -201 SizeY 5 OffsetBottom -109 } "Z Order" 26 Color 0.05 0.98 0.91 1 }
+    FrameWidgetClass { Name "Hints" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 416 OffsetTop 416 SizeX 1024 OffsetRight -1024 SizeY 96 OffsetBottom -512 } "Z Order" 32
      {
-      ImageWidgetClass { Name "PadBackground" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 1024 OffsetRight -1024 SizeY 96 OffsetBottom -96 } "Z Order" 0 Color 0.008 0.018 0.032 1 }
-      ImageWidgetClass { Name "PadDivider" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 65 OffsetLeft 65 PositionY 45 OffsetTop 45 SizeX 878 OffsetRight -943 SizeY 2 OffsetBottom -47 } "Z Order" 0 Color 0.025 0.075 0.115 1 }
-      TextWidgetClass { Name "PadAxes" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 66 OffsetLeft 66 PositionY 3 OffsetTop 3 SizeX 898 OffsetRight -964 SizeY 39 OffsetBottom -42 } Color 0.05 0.98 0.91 1 Text "" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
-      TextWidgetClass { Name "PadPoints" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 66 OffsetLeft 66 PositionY 48 OffsetTop 48 SizeX 386 OffsetRight -452 SizeY 38 OffsetBottom -86 } Color 0.95 0.99 1 1 Text "" "Font Size" 28 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
-      TextWidgetClass { Name "PadNavigation" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 513 OffsetLeft 513 PositionY 48 OffsetTop 48 SizeX 448 OffsetRight -961 SizeY 38 OffsetBottom -86 } Color 0.95 0.99 1 1 Text "" "Font Size" 28 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    ImageWidgetClass { Name "Footer" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 1024 OffsetRight -1024 SizeY 96 OffsetBottom -96 } "Z Order" 0 Color 0.006 0.016 0.029 0.96 }
+    ImageWidgetClass { Name "Divider" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 64 OffsetLeft 64 PositionY 44 OffsetTop 44 SizeX 896 OffsetRight -960 SizeY 2 OffsetBottom -46 } "Z Order" 0 Color 0.08 0.25 0.31 1 }
+    FrameWidgetClass { Name "KeyGuide" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 1024 OffsetRight -1024 SizeY 96 OffsetBottom -96 } "Z Order" 2
+     {
+    TextWidgetClass { Name "Zoom" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 62 OffsetLeft 62 PositionY 4 OffsetTop 4 SizeX 210 OffsetRight -272 SizeY 39 OffsetBottom -43 } "Z Order" 1 Color 0.95 0.99 1 1 Text "- / +   Zoom" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    TextWidgetClass { Name "Action" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 275 OffsetLeft 275 PositionY 4 OffsetTop 4 SizeX 220 OffsetRight -495 SizeY 39 OffsetBottom -43 } "Z Order" 1 Color 0.05 0.98 0.91 1 Text "" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    TextWidgetClass { Name "Undo" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 504 OffsetLeft 504 PositionY 4 OffsetTop 4 SizeX 242 OffsetRight -746 SizeY 39 OffsetBottom -43 } "Z Order" 1 Color 0.95 0.99 1 1 Text "" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    TextWidgetClass { Name "Return" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 764 OffsetLeft 764 PositionY 4 OffsetTop 4 SizeX 204 OffsetRight -968 SizeY 39 OffsetBottom -43 } "Z Order" 1 Color 0.95 0.99 1 1 Text "Ctrl+P  Chiudi" "Font Size" 29 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    TextWidgetClass { Name "Tools" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 62 OffsetLeft 62 PositionY 49 OffsetTop 49 SizeX 896 OffsetRight -958 SizeY 38 OffsetBottom -87 } "Z Order" 1 Color 0.95 0.99 1 1 Text "Ctrl+L  Luce" "Font Size" 27 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
      }
     }
+    FrameWidgetClass { Name "PadGuide" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 1024 OffsetRight -1024 SizeY 96 OffsetBottom -96 } "Z Order" 3
+     {
+    TextWidgetClass { Name "PadAxes" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 62 OffsetLeft 62 PositionY 3 OffsetTop 3 SizeX 913 OffsetRight -975 SizeY 39 OffsetBottom -42 } "Z Order" 1 Color 0.05 0.98 0.91 1 Text "" "Font Size" 27 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    TextWidgetClass { Name "PadPoints" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 62 OffsetLeft 62 PositionY 48 OffsetTop 48 SizeX 410 OffsetRight -472 SizeY 39 OffsetBottom -87 } "Z Order" 1 Color 0.95 0.99 1 1 Text "" "Font Size" 27 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+    TextWidgetClass { Name "PadNavigation" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 490 OffsetLeft 490 PositionY 48 OffsetTop 48 SizeX 480 OffsetRight -970 SizeY 39 OffsetBottom -87 } "Z Order" 1 Color 0.95 0.99 1 1 Text "" "Font Size" 27 FontProperties FontProperties { Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt" } }
+     }
+    }
+     }
+    }
+    ImageWidgetClass { Name "Dim" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 1024 OffsetRight -1024 SizeY 512 OffsetBottom -512 } "Z Order" 42 Color 0.004 0.011 0.025 1 }
     ImageWidgetClass { Name "SleepShade" Slot FrameWidgetSlot { Anchor 0 0 0 0 PositionX 0 OffsetLeft 0 PositionY 0 OffsetTop 0 SizeX 1024 OffsetRight -1024 SizeY 512 OffsetBottom -512 } "Z Order" 50 Color 0 0 0 1 }
    }
   }

@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "A7A3000000000012"
+ components {
+  Hierarchy "{A7A3000000000015}" { }
+  MeshObject "A7A3000000000013" {
+   Object "{A7A3000000000011}Assets/ATAK/ChestMount/ATK_ChestPanel.xob"
+   Materials {
+    MaterialAssignClass "{A7A6B00000000121}" {
+     SourceMaterial "ATK_Holder"
+     AssignedMaterial "{A7A6B00000000011}Assets/ATAK/ChestMount/ATK_Holder_Ranger.emat"
+    }
+   }
+  }
+ }
+}

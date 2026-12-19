@@ -7,6 +7,53 @@ modded enum EMapEntityMode
 class ATK_PhoneState
 {
  static ref array<vector> Points = {};
+ static float Tilt = 90;
+ static int Light;
+ protected static bool s_Loaded;
+ protected static bool s_Dirty;
+ protected static const string PREFS = "$profile:ATAK_TEST_display_v1.txt";
+
+ static void LoadDisplay()
+ {
+  if (s_Loaded)
+   return;
+  s_Loaded = true;
+  if (!FileIO.FileExists(PREFS))
+   return;
+  FileHandle file = FileIO.OpenFile(PREFS, FileMode.READ);
+  if (!file)
+   return;
+  string angle, level;
+  file.ReadLine(angle);
+  file.ReadLine(level);
+  file.Close();
+  int tilt = angle.ToInt();
+  if (tilt >= 65 && tilt <= 105 && tilt % 5 == 0)
+   Tilt = tilt;
+  Light = Math.ClampInt(level.ToInt(), 0, 2);
+ }
+
+ static void SetDisplay(float angle, int level)
+ {
+  if (Tilt == angle && Light == level)
+   return;
+  Tilt = angle;
+  Light = level;
+  s_Dirty = true;
+ }
+
+ static void SaveDisplay()
+ {
+  if (!s_Dirty)
+   return;
+  FileHandle file = FileIO.OpenFile(PREFS, FileMode.WRITE);
+  if (!file)
+   return;
+  file.WriteLine(Tilt.ToString());
+  file.WriteLine(Light.ToString());
+  file.Close();
+  s_Dirty = false;
+ }
 }
 
 modded class SCR_MapEntity
@@ -23,4 +70,3 @@ modded class SCR_MapEntity
   }
  }
 }
-
