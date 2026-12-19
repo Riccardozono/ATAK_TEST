@@ -487,7 +487,13 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   m_Reading = !m_Reading;
   m_OpenAngle = ATK_PhoneState.Tilt;
   if (m_Reading)
-   m_OpenAngle = MIN_OPEN_ANGLE;
+  {
+   // Keep the frame visible and preserve the user's manual tilt.
+   if (m_OpenAngle == 95)
+    m_OpenAngle = 100;
+   else
+    m_OpenAngle = 95;
+  }
   if (!m_HingeMoving || !m_MotionWithHand)
    StartHingeMotion(m_OpenAngle, false);
   if (m_Reading)
