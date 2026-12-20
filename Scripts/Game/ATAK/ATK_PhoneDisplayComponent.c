@@ -249,16 +249,20 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   vector panel[4];
   m_RenderEntity.GetWorldTransform(panel);
   vector origin = panel[3] - panel[1] * 0.012 - panel[2] * 0.045;
-  float lv = 3.5 - 4.8 * m_DimLevel;
+  float lv = 2.1 - 4.0 * m_DimLevel;
   if (m_Hinge)
    lv -= 8 * (1 - EaseMotion(Math.Clamp((m_HingeAngle - 12) / 46.0, 0, 1)));
   if (!m_ScreenLight)
-   m_ScreenLight = LightHandle.AddStaticLight(world, LightType.POINT, LightFlags.DIFFUSE_ONLY, 0.19, m_ScreenTint, lv, origin);
+  {
+   m_ScreenLight = LightHandle.AddStaticLight(world, LightType.POINT, LightFlags.DIFFUSE_ONLY, 0.15, m_ScreenTint, lv, origin);
+   if (m_ScreenLight)
+    m_ScreenLight.SetLensFlareType(world, LightLensFlareType.Disabled);
+  }
   else
   {
    m_ScreenLight.SetPosition(world, origin);
    if (lv != m_LastLightLV)
-    m_ScreenLight.Set(world, 0.19, m_ScreenTint, lv);
+    m_ScreenLight.Set(world, 0.15, m_ScreenTint, lv);
   }
   m_LastLightLV = lv;
  }
@@ -341,7 +345,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    ATK_PhoneState.LoadDisplay();
    m_Reading = false;
    m_OpenAngle = ATK_PhoneState.Tilt;
-   m_DimLevel = ATK_PhoneState.Light * 0.32;
+   m_DimLevel = 0.14 + ATK_PhoneState.Light * 0.27;
    m_Dim.SetOpacity(m_DimLevel);
    m_HintTime = 5;
    m_Hints.SetOpacity(1);
@@ -608,7 +612,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    m_HintTime = Math.Max(0, m_HintTime - timeSlice);
    m_Hints.SetOpacity(Math.Clamp(m_HintTime / 0.32, 0, 1));
   }
-  float dimTarget = ATK_PhoneState.Light * 0.32;
+  float dimTarget = 0.14 + ATK_PhoneState.Light * 0.27;
   if (m_DimLevel != dimTarget)
   {
    m_DimLevel += Math.Clamp(dimTarget - m_DimLevel, -timeSlice * 2, timeSlice * 2);
