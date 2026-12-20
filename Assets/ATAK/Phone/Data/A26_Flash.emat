@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Color .61 .64 .68 1
+ RoughnessScale .42
+ MetalnessScale 0
+}

@@ -3,6 +3,18 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{A260BF0000000210}" {
+     SourceMaterial "A26_Lens"
+     AssignedMaterial "{A260BF0000000011}Assets/ATAK/Phone/Data/A26_Lens.emat"
+    }
+    MaterialAssignClass "{A260BF0000000211}" {
+     SourceMaterial "A26_Flash"
+     AssignedMaterial "{A260BF0000000012}Assets/ATAK/Phone/Data/A26_Flash.emat"
+    }
+    MaterialAssignClass "{A260BF0000000212}" {
+     SourceMaterial "ATK_Hardware"
+     AssignedMaterial "{DE5B369315AC4A96}Assets/ATAK/ChestMount/ATK_Hardware.emat"
+    }
     MaterialAssignClass "{6A9E92F35DDB9683}" {
      SourceMaterial "Phone_Main"
      AssignedMaterial "{EDA2EA5044FC493F}Assets/ATAK/Phone/Data/Phone_Main.emat"

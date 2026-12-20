@@ -172,7 +172,7 @@ class ATK_MountedPhoneComponent : ScriptComponent
   {
    stockOffset = "0.0009 0.2004 0.1423";
    // Seat the backplate on the JPC chest panel above the binoculars.
-   phoneOffset = Vector(-0.018, 0.251, 0.139);
+   phoneOffset = Vector(0.004, 0.237, 0.138);
   }
   else if (slotName == "TopChestVelctro" && prefab.Contains("Prefabs/Characters/Vests/Vest_PCGen_III/"))
   {
@@ -201,7 +201,9 @@ class ATK_MountedPhoneComponent : ScriptComponent
    // Leave side clearance while turning. Scale the mount and hinged panel together.
    if (slotName == "ChestVelcro")
    {
-    transform[0] = transform[0] * 0.90;
+    // Keep the original rearward tilt but remove the patch roll.
+    transform[0] = "0.90 0 0";
+    transform[1] = "0 0.990722 -0.135904";
     transform[1] = transform[1] * 0.90;
     transform[2] = transform[2] * 0.90;
    }

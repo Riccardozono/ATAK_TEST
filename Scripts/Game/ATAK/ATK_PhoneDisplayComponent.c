@@ -62,7 +62,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  protected ref ATK_PhoneHandPose m_HandPose;
  protected float m_ViewWidth;
  protected float m_ViewHeight;
- protected float m_ZoomFactor = 8;
+ protected float m_ZoomFactor = 12;
  protected vector m_MapCenter;
 
  bool IsInspecting() { return m_Inspect; }
@@ -295,6 +295,10 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    }
    if (!CreateDisplay())
     return;
+   // A quick reopen may reuse the map while the hinge is still moving.
+   m_Follow = true;
+   if (m_Ready)
+    CenterOnPlayer();
    ATK_PhoneState.LoadDisplay();
    m_Reading = false;
    m_OpenAngle = ATK_PhoneState.Tilt;
@@ -572,6 +576,17 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   }
   if (m_FeedbackTime > 0)
    m_FeedbackTime -= timeSlice;
+  // Follow at frame rate. Keep the text and input guide on their slower timer.
+  if (m_Follow && m_Ready && OwnsMap() && m_Map.GetMapWidget())
+  {
+   vector current = SCR_PlayerController.GetLocalControlledEntity().GetOrigin();
+   if (current[0] != m_MapCenter[0] || current[2] != m_MapCenter[2])
+   {
+    m_MapCenter = current;
+    PanToCenter();
+    UpdatePointPositions();
+   }
+  }
   m_Timer += timeSlice;
   if (m_Timer < 0.05)
    return;
@@ -626,12 +641,13 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   if (player)
   {
    vector p = player.GetOrigin();
-   if (m_Follow && vector.DistanceSq(p, m_MapCenter) > 0.1)
+   if (m_Follow)
    {
-    m_MapCenter = p;
-    ApplyMapView();
+    m_PlayerMarker.SetVisible(true);
+    FrameSlot.SetPos(m_PlayerMarker, GetGame().GetWorkspace().DPIUnscale(m_ViewWidth * 0.5) - 28, GetGame().GetWorkspace().DPIUnscale(m_ViewHeight * 0.5) - 28);
    }
-   PositionMarker(m_PlayerMarker, p, 28, 28);
+   else
+    PositionMarker(m_PlayerMarker, p, 28, 28);
    int heading = Math.Round(player.GetAngles()[1]);
    if (heading < 0)
     heading += 360;
@@ -659,8 +675,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   }
   if (m_Points.Count() != ATK_PhoneState.Points.Count())
    RefreshPoints();
-  for (int i = 0; i < m_Points.Count(); i++)
-   PositionMarker(m_Points[i], ATK_PhoneState.Points[i], 13, 21);
+  UpdatePointPositions();
   m_Crosshair.SetVisible(!m_Follow);
   if (m_Follow)
    m_Action.SetText("Frecce   Muovi");
@@ -677,7 +692,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
   if (m_FeedbackTime > 0)
    m_Status.SetText(m_Feedback);
   else if (m_Hinge)
-   m_Status.SetText(string.Format("%1/32     %2Â°", ATK_PhoneState.Points.Count(), Math.Round(m_HingeAngle)));
+   m_Status.SetText(string.Format("%1/32     %2°", ATK_PhoneState.Points.Count(), Math.Round(m_HingeAngle)));
   else
    m_Status.SetText(string.Format("PUNTI  %1/32", ATK_PhoneState.Points.Count()));
  }
@@ -706,7 +721,30 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  protected void ApplyMapView()
  {
   float zoom = Math.Clamp(m_Map.GetMinZoom() * m_ZoomFactor, m_Map.GetMinZoom(), m_Map.GetMaxZoom());
-  m_Map.ZoomPanSmooth(zoom, m_MapCenter[0], m_MapCenter[2], 0.16);
+  if (m_Map.GetCurrentZoom() != zoom)
+   m_Map.SetZoom(zoom, true);
+  PanToCenter();
+ }
+
+ protected void PanToCenter()
+ {
+  // Enfusion stores pan as whole layout pixels. Round once after converting
+  // the world delta, so subpixel movement accumulates without a directional bias.
+  float x, z;
+  m_Map.GetMapCenterWorldPosition(x, z);
+  vector pan = m_Map.GetCurrentPan();
+  float zoom = m_Map.GetCurrentZoom();
+  int px = Math.Round(GetGame().GetWorkspace().DPIUnscale(pan[0] + (x - m_MapCenter[0]) * zoom));
+  int py = Math.Round(GetGame().GetWorkspace().DPIUnscale(pan[1] + (m_MapCenter[2] - z) * zoom));
+  if (px != Math.Round(GetGame().GetWorkspace().DPIUnscale(pan[0])) || py != Math.Round(GetGame().GetWorkspace().DPIUnscale(pan[1])))
+   m_Map.SetPan(px, py, false, false);
+ }
+
+ protected void UpdatePointPositions()
+ {
+  int count = Math.Min(m_Points.Count(), ATK_PhoneState.Points.Count());
+  for (int i = 0; i < count; i++)
+   PositionMarker(m_Points[i], ATK_PhoneState.Points[i], 13, 21);
  }
 
  protected void PositionMarker(Widget marker, vector position, float anchorX, float anchorY)
@@ -792,7 +830,15 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    return;
   }
   float x, z;
-  m_Map.GetMapCenterWorldPosition(x, z);
+  IEntity player = SCR_PlayerController.GetLocalControlledEntity();
+  if (m_Follow && player)
+  {
+   vector here = player.GetOrigin();
+   x = here[0];
+   z = here[2];
+  }
+  else
+   m_Map.GetMapCenterWorldPosition(x, z);
   ATK_PhoneState.Points.Insert(Vector(x, GetGame().GetWorld().GetSurfaceY(x, z), z));
   TouchScreen();
   Feedback(string.Format("P%1 SALVATO", ATK_PhoneState.Points.Count()));

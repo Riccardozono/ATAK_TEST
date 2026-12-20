@@ -1,5 +1,6 @@
 MatPBRBasic {
- BCRMap "{2D115602CC044C06}Assets/ATAK/Phone/Textures/Phone_Main_BCR.edds"
- NMOMap "{C2162B485E5942EB}Assets/ATAK/Phone/Textures/Phone_Main_NMO.edds"
+ Color .033 .044 .056 1
+ RoughnessScale .56
+ MetalnessScale 0
 }
 
