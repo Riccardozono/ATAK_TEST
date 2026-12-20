@@ -113,8 +113,21 @@ class ATK_MountedPhoneComponent : ScriptComponent
   vector transform[4];
   Math3D.AnglesToMatrix("0 0 0", transform);
   transform[3] = Vector(-0.016, 0.291, 0.076 + depth);
-  visual.SetLocalTransform(transform);
   m_FallbackCarrier = GetWornCarrier(player);
+  if (m_FallbackCarrier && m_FallbackCarrier.GetPrefabData())
+  {
+   string vest = m_FallbackCarrier.GetPrefabData().GetPrefabName();
+   if (vest.Contains("/Vest_Ratnik_6B45/") || vest.Contains("/Vest_Ratnik3K_6B48/") || vest.Contains("/Vest_Bagari/"))
+   {
+    transform[0] = "0.9 0 0";
+    transform[1] = "0 0.891 -0.127";
+    transform[2] = "0 0.127 0.891";
+    transform[3] = "0.004 0.238 0.158";
+    if (vest.Contains("/Vest_Bagari/"))
+     transform[3] = "0.004 0.245 0.164";
+   }
+  }
+  visual.SetLocalTransform(transform);
   m_FallbackVisual = visual;
   return true;
  }
@@ -168,16 +181,60 @@ class ATK_MountedPhoneComponent : ScriptComponent
   string slotName = slot.GetSourceName();
   vector stockOffset;
   vector phoneOffset;
-  if (slotName == "ChestVelcro" && prefab.Contains("Prefabs/Characters/Vests/Vest_JPC/"))
+  if (slotName == "ChestVelcro" && (prefab.Contains("/Vest_JPC/") || prefab.Contains("/Vest_Shaw_ARC/")))
   {
    stockOffset = "0.0009 0.2004 0.1423";
    // Seat the backplate on the JPC chest panel above the binoculars.
    phoneOffset = Vector(0.004, 0.237, 0.138);
+   if (prefab.Contains("/Vest_Shaw_ARC/"))
+    phoneOffset = "0.004 0.242 0.156";
   }
   else if (slotName == "TopChestVelctro" && prefab.Contains("Prefabs/Characters/Vests/Vest_PCGen_III/"))
   {
    stockOffset = "0.0212 0.2454 0.1564";
    phoneOffset = "0.0062 0.2994 0.1794";
+  }
+  else if (slotName == "ChestVelcro" && (prefab.Contains("/Vest_AA_A18/") || prefab.Contains("/Vest_Ratnik_6B46/")))
+  {
+   stockOffset = "0 0.2101 0.1643";
+   phoneOffset = "0.004 0.237 0.159";
+  }
+  else if (slotName == "ChestVelcro" && prefab.Contains("/Vest_AACPC/"))
+  {
+   stockOffset = "0.0069 0.204 0.1701";
+   phoneOffset = "0.004 0.237 0.167";
+  }
+  else if (slotName == "ChestVelcro" && prefab.Contains("/Vest_AVS/"))
+  {
+   stockOffset = "0.0054 0.1832 0.1684";
+   phoneOffset = "0.004 0.237 0.162";
+  }
+  else if (slotName == "ChestVelcro" && prefab.Contains("/Vest_CPC_NCPC/"))
+  {
+   stockOffset = "0.0054 0.1945 0.1732";
+   phoneOffset = "0.004 0.237 0.169";
+  }
+  else if (slotName == "ChestVelcro" && (prefab.Contains("/Vest_TV102/") || prefab.Contains("/Vest_TV110/")))
+  {
+   stockOffset = "0 0.1975 0.171";
+   phoneOffset = "0.004 0.237 0.159";
+   if (prefab.Contains("/Vest_TV102_Neck_"))
+    phoneOffset = "0.004 0.213 0.177";
+  }
+  else if (slotName == "ChestVelcro" && (prefab.Contains("/Vest_TV115/") || prefab.Contains("/Vest_TV119/")))
+  {
+   stockOffset = "0 0.1781 0.156";
+   phoneOffset = "0.004 0.237 0.165";
+  }
+  else if (slotName == "ChestVelcro" && prefab.Contains("/Vest_TV150/"))
+  {
+   stockOffset = "0 0.213 0.1757";
+   phoneOffset = "0.004 0.237 0.172";
+  }
+  else if (slotName == "ChestVelcro" && (prefab.Contains("/Vest_KBS_Strelok/") || prefab.Contains("/Vest_Taktika/")))
+  {
+   stockOffset = "0 0.1965 0.1552";
+   phoneOffset = "0.004 0.237 0.147";
   }
   else
   {
@@ -202,10 +259,13 @@ class ATK_MountedPhoneComponent : ScriptComponent
    if (slotName == "ChestVelcro")
    {
     // Keep the original rearward tilt but remove the patch roll.
+    vector up = Vector(0, transform[1][1], transform[1][2]);
+    if (up.LengthSq() < 0.5)
+     return;
+    up.Normalize();
     transform[0] = "0.90 0 0";
-    transform[1] = "0 0.990722 -0.135904";
-    transform[1] = transform[1] * 0.90;
-    transform[2] = transform[2] * 0.90;
+    transform[1] = up * 0.90;
+    transform[2] = Vector(0, -up[2], up[1]) * 0.90;
    }
    transform[3] = phoneOffset;
    item.SetLocalTransform(transform);
