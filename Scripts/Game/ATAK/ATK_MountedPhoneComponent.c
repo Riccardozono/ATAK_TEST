@@ -171,8 +171,8 @@ class ATK_MountedPhoneComponent : ScriptComponent
   if (slotName == "ChestVelcro" && prefab.Contains("Prefabs/Characters/Vests/Vest_JPC/"))
   {
    stockOffset = "0.0009 0.2004 0.1423";
-   // Clear the JPC magazine tops while keeping the original patch depth.
-   phoneOffset = Vector(-0.027232, 0.308192, stockOffset[2]);
+   // Seat the backplate on the JPC chest panel above the binoculars.
+   phoneOffset = Vector(-0.018, 0.251, 0.139);
   }
   else if (slotName == "TopChestVelctro" && prefab.Contains("Prefabs/Characters/Vests/Vest_PCGen_III/"))
   {
@@ -198,6 +198,13 @@ class ATK_MountedPhoneComponent : ScriptComponent
   item.GetLocalTransform(transform);
   if (vector.DistanceSq(transform[3], stockOffset) < 0.000001)
   {
+   // Leave side clearance while turning. Scale the mount and hinged panel together.
+   if (slotName == "ChestVelcro")
+   {
+    transform[0] = transform[0] * 0.90;
+    transform[1] = transform[1] * 0.90;
+    transform[2] = transform[2] * 0.90;
+   }
    transform[3] = phoneOffset;
    item.SetLocalTransform(transform);
   }

@@ -632,7 +632,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
     ApplyMapView();
    }
    PositionMarker(m_PlayerMarker, p, 28, 28);
-   int heading = Math.Round(player.GetAngles()[0]);
+   int heading = Math.Round(player.GetAngles()[1]);
    if (heading < 0)
     heading += 360;
    if (heading >= 360)
