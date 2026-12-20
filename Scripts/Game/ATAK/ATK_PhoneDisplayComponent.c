@@ -225,8 +225,47 @@ class ATK_PhoneDisplayComponent : ScriptComponent
    m_Ready = false;
  }
 
+ protected LightHandle m_ScreenLight;
+ protected ref Color m_ScreenTint = new Color(0.74, 0.9, 1, 1);
+ protected float m_LastLightLV;
+
+ protected void ReleaseScreenLight()
+ {
+  if (!m_ScreenLight)
+   return;
+  if (GetGame() && GetGame().GetWorld())
+   m_ScreenLight.RemoveLight(GetGame().GetWorld());
+  m_ScreenLight = null;
+ }
+
+ protected void UpdateScreenLight()
+ {
+  if (!m_Root || !m_RenderEntity || m_RenderEntity.IsDeleted() || (m_Hinge && m_HingeAngle <= 12))
+  {
+   ReleaseScreenLight();
+   return;
+  }
+  BaseWorld world = m_RenderEntity.GetWorld();
+  vector panel[4];
+  m_RenderEntity.GetWorldTransform(panel);
+  vector origin = panel[3] - panel[1] * 0.012 - panel[2] * 0.045;
+  float lv = 3.5 - 4.8 * m_DimLevel;
+  if (m_Hinge)
+   lv -= 8 * (1 - EaseMotion(Math.Clamp((m_HingeAngle - 12) / 46.0, 0, 1)));
+  if (!m_ScreenLight)
+   m_ScreenLight = LightHandle.AddStaticLight(world, LightType.POINT, LightFlags.DIFFUSE_ONLY, 0.19, m_ScreenTint, lv, origin);
+  else
+  {
+   m_ScreenLight.SetPosition(world, origin);
+   if (lv != m_LastLightLV)
+    m_ScreenLight.Set(world, 0.19, m_ScreenTint, lv);
+  }
+  m_LastLightLV = lv;
+ }
+
  protected void DestroyDisplay()
  {
+  ReleaseScreenLight();
   if (!m_Root)
    return;
   SCR_MapEntity.GetOnMapOpenComplete().Remove(OnMapReady);
@@ -541,6 +580,7 @@ class ATK_PhoneDisplayComponent : ScriptComponent
  {
   bool dimming = m_HingeMoving;
   AnimateHinge(timeSlice);
+  UpdateScreenLight();
   if (m_TouchTime > 0)
    m_TouchTime = Math.Max(0, m_TouchTime - timeSlice);
   UpdateHandPose();
