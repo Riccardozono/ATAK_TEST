@@ -70,3 +70,15 @@ modded class SCR_MapEntity
   }
  }
 }
+
+// The phone already shows coordinates on its own screen.
+modded class SCR_MapLocator
+{
+ override protected void ShowMapHint(MapConfiguration config)
+ {
+  if (config && config.MapEntityMode == EMapEntityMode.ATK_PHONE)
+   return;
+
+  super.ShowMapHint(config);
+ }
+}
